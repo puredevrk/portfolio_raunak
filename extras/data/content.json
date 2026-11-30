@@ -1,0 +1,40 @@
+{
+  "name": "Raunak Dey",
+  "logo": "raunak.dev",
+  "email": "",
+  "formKey": "6c99e3c3-7ccd-4385-a067-9158f8c2a572",
+  "roles": ["Developer", "Problem solver", "Lifelong learner"],
+  "tagline": "I build clean, practical software and enjoy solving problems with code.",
+  "whoami": [
+    ["role:", "Computer Science Engineer"],
+    ["focus:", "Software development, data structures and algorithms"],
+    ["status:", "Open to opportunities"]
+  ],
+  "about": [
+    "I'm a computer science engineer who loves coding, competitive programming and picking up new technologies.",
+    "I treat every project as a chance to learn something new and ship something useful."
+  ],
+  "links": {
+    "github": "https://github.com/iamraunakdey",
+    "linkedin": "https://linkedin.com/in/raunakdey",
+    "leetcode": "https://leetcode.com/raunakdey1429",
+    "twitter": "https://twitter.com/iamraunakdey"
+  },
+  "skills": [
+    { "group": "Languages", "items": ["Java", "Python", "JavaScript"] },
+    { "group": "Web", "items": ["HTML5", "CSS3", "UX/UI"] },
+    { "group": "Focus", "items": ["Data structures", "Algorithms", "Problem solving"] }
+  ],
+  "projects": [
+    { "title": "Simple Banking Application", "desc": "A basic banking app with account operations.", "tags": ["Java"], "image": "extras/img/work1.jpg", "link": "https://github.com/IamRaunakDey/simple-banking-application" },
+    { "title": "Resume Builder", "desc": "Build a simple resume from a form.", "tags": ["Web"], "image": "extras/img/work2.jpg", "link": "https://github.com/IamRaunakDey/Simple-Resume-Builder" },
+    { "title": "Quiz App", "desc": "A simple multiple-choice quiz.", "tags": ["Web"], "image": "extras/img/work3.jpg", "link": "https://github.com/IamRaunakDey/simple-quiz-app" },
+    { "title": "Data Entry Form", "desc": "An entry form for capturing data.", "tags": ["Web"], "image": "extras/img/work4.jpg", "link": "https://github.com/IamRaunakDey/Entry-form-project-_-data-entry" },
+    { "title": "Tic-Tac-Toe", "desc": "Classic two-player game.", "tags": ["Web", "Game"], "image": "extras/img/work5.jpg", "link": "https://github.com/IamRaunakDey/tic-tac-toe-game" }
+  ],
+  "certs": [
+    { "title": "LeetCode profile", "desc": "Data structures and algorithms practice.", "link": "https://leetcode.com/raunakdey1429" },
+    { "title": "Credly badges", "desc": "Verified badges and achievements.", "link": "https://www.credly.com/users/raunakdey/badges" },
+    { "title": "TestDome: Communication", "desc": "Silver certificate.", "link": "https://www.testdome.com/certificates/2810c07aecf240138e5cabdd808b8e5c" }
+  ]
+}
