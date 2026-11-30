@@ -1,307 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Raunak Dey | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="extras/css/styles.css">
+<script>try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div id="bar"></div>
 
-        <link rel="stylesheet" href="extras/css/styles.css">
+<aside class="side" id="side">
+  <div class="side__head">
+    <a href="#home" class="logo" id="logo">raunak.dev</a>
+    <button id="burger" aria-label="Menu">☰</button>
+  </div>
+  <nav id="nav">
+    <a href="#home">home</a><a href="#about">about</a><a href="#skills">skills</a>
+    <a href="#work">projects</a><a href="#certs">certifications</a><a href="#contact">contact</a>
+  </nav>
+  <div class="side__foot">
+    <div id="socials"></div>
+    <div class="tools">
+      <button id="pal" title="Command palette">Ctrl K</button>
+      <button id="theme" aria-label="Change theme"></button>
+    </div>
+  </div>
+</aside>
 
-        <!-- =====BOX ICONS===== -->
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+<main>
+  <section id="home" class="hero">
+    <p class="mono ac">hello, world</p>
+    <h1 id="hero-name">Raunak Dey</h1>
+    <p class="role mono">I'm a <span id="typed"></span><i class="cur"></i></p>
+    <p id="hero-tag" class="mut"></p>
+    <div class="cta"><a class="btn" href="#work">View projects</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  </section>
 
-        <title>Raunak Dey portfolio</title>
-    </head>
-    <body>
-        <!--===== HEADER =====-->
-        <header class="l-header">
-            <nav class="nav bd-grid">
-                <div>
-                    <a href="#" class="nav__logo">RAUNAK</a>
-                </div>
+  <section id="about">
+    <h2 class="st">About</h2>
+    <div class="term">
+      <div class="mono"><b>$</b> whoami</div><div id="whoami" class="mono mut"></div>
+    </div>
+    <div id="about-text"></div>
+  </section>
 
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list">
-                        <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
-                        <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                        <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
-                        <li class="nav__item"><a href="#work" class="nav__link">Projects</a></li>
-                        <li class="nav__item"><a href="#certification" class="nav__link">Certiffications</a></li>
-                        <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
-                        <li class="nav__item"><button id="themeButton" class="button">Dark Mode</button></li>
-                    </ul>
-                </div>
+  <section id="skills">
+    <h2 class="st">Skills</h2>
+    <div id="skills-list" class="grid"></div>
+  </section>
 
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class='bx bx-menu'></i>
-                </div>
-            </nav>
-        </header>
+  <section id="work">
+    <h2 class="st">Projects</h2>
+    <div id="filters" class="chips"></div>
+    <div id="proj" class="grid"></div>
+  </section>
 
-        <main class="l-main">
-            <!--===== HOME =====-->
-            <section class="home bd-grid" id="home">
-                <div class="home__data">
-                    <h1 class="home__title">Hi,<br>I am <span class="home__title-color">Raunak Dey</span><br> Developer</h1>
+  <section id="certs">
+    <h2 class="st">Certifications and profiles</h2>
+    <div id="cert-list" class="grid"></div>
+  </section>
 
-                    <a href="#contact" class="button">Contact</a>
-                </div>
+  <section id="contact">
+    <h2 class="st">Contact</h2>
+    <p class="mut" id="email-line"></p>
+    <form id="form">
+      <input type="hidden" name="access_key" id="key">
+      <input type="hidden" name="subject" value="New message from portfolio">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <textarea name="message" rows="6" placeholder="Your message" required></textarea>
+      <div class="h-captcha" data-captcha="true"></div>
+      <button type="submit" class="btn">Send message</button>
+      <p id="msg" class="mono" role="status"></p>
+    </form>
+  </section>
+</main>
 
-                <div class="home__social">
-                    <a href="https://linkedin.com/in/raunakdey" class="home__social-icon"><i class='bx bxl-linkedin'></i></a>
-                    <!-- <a href="https://leetcode.com/raunakdey1429" class="home__social-icon"><img src="/extras/img/leet2.png",alt="leetcode"></a> -->
-                    <a href="https://github.com/iamraunakdey" class="home__social-icon"><i class='bx bxl-github' ></i></a>
-                </div>
+<footer>© <span id="yr"></span> Raunak Dey. Press <kbd>Ctrl K</kbd> to jump anywhere.</footer>
 
-                <div class="home__img">
-                    <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                        <mask id="mask0" mask-type="alpha">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                        </mask>
-                        <g mask="url(#mask0)">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                            <image class="home__blob-img" x="50" y="60" href="extras/img/profile.png"/>
-                        </g>
-                    </svg>
-                </div>
-            </section>
+<div id="pal-o"><div class="pal">
+  <input id="pal-i" placeholder="Type a command..." autocomplete="off"><ul id="pal-l"></ul>
+</div></div>
 
-            <!--===== ABOUT =====-->
-            <section class="about section " id="about">
-                <h2 class="section-title">About</h2>
-
-                <div class="about__container bd-grid">
-                    <div class="about__img">
-                        <img src="extras/img/about.jpg" alt="">
-                    </div>
-                    
-                    <div>
-                        <h2 class="about__subtitle">I am Raunak Dey</h2>
-                        <p class="about__text">A dedicated Computer Science Engineering student, I am driven by a fervent passion for learning and a deep-seated enthusiasm for coding. With a focus on software development and competitive programming, I find joy in exploring various programming languages and technologies, while also harboring a keen interest in emerging trends and methodologies. Through a blend of creativity and technical acumen, I approach each project as an opportunity for growth and innovation. As I seek internship opportunities to apply and expand my skills, I am committed to contributing positively to dynamic teams and leveraging my expertise to drive impactful solutions in the ever-evolving landscape of technology.</p>           
-                    </div>                                   
-                </div>
-            </section>
-
-            
-            <!--===== SKILLS =====-->
-            <section class="skills section" id="skills">
-                <h2 class="section-title">Skills</h2>
-
-                <div class="skills__container bd-grid">          
-                    <div>
-                        <h2 class="skills__subtitle">Profesional Skills</h2>
-                        <p class="skills__text">Here are my skills, have a look</p>
-
-
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-java skills__icon'></i>
-                                <span class="skills__name">JAVA</span>
-                            </div>
-                            <div class="skills__bar skills__java">
-                            </div>
-                            <!-- <div class="skills__bar skills__python">
-
-                            </div> -->
-                            <div>
-                                <span class="skills__percentage">.</span>
-                            </div>
-                        </div>
-
-
-                            <div class="skills__data">
-                                <div class="skills__names">
-                                    <i class='bx bxl-python skills__icon'></i>
-                                    <span class="skills__name">Python</span>
-                                </div>
-                                <div class="skills__bar skills__python">
-    
-                                </div>
-                                <div>
-                                    <span class="skills__percentage">.</span>
-                                </div>
-                            </div>
-
-
-
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-html5 skills__icon'></i>
-                                <span class="skills__name">HTML5</span>
-                            </div>
-                            <div class="skills__bar skills__html">
-
-                            </div>
-                            <div>
-                                <span class="skills__percentage">.</span>
-                            </div>
-                        </div>
-
-
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-css3 skills__icon'></i>
-                                <span class="skills__name">CSS3</span>
-                            </div>
-                            <div class="skills__bar skills__css">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">.</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-javascript skills__icon' ></i>
-                                <span class="skills__name">JAVASCRIPT</span>
-                            </div>
-                            <div class="skills__bar skills__js">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">.</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxs-paint skills__icon'></i>
-                                <span class="skills__name">UX/UI</span>
-                            </div>
-                            <div class="skills__bar skills__ux">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">.</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div>              
-                        <img src="extras/img/work31.jpg" alt="" class="skills__img">
-                    </div>
-                </div>
-            </section>
-
-            <!--===== WORK =====-->
-            <section class="work section" id="work">
-                <h2 class="section-title">Project Works</h2>
-
-                <div class="work__container bd-grid">
-                    <a href="https://github.com/IamRaunakDey/simple-banking-application" class="work__img">
-                        <img src="extras/img/work1.jpg" alt="">
-                    </a>
-                    <a href="https://github.com/IamRaunakDey/Simple-Resume-Builder" class="work__img">
-                        <img src="extras/img/work2.jpg" alt="">
-                    </a>
-                    <a href="https://github.com/IamRaunakDey/simple-quiz-app" class="work__img">
-                        <img src="extras/img/work3.jpg" alt="">
-                    </a>
-                    <a href="https://github.com/IamRaunakDey/Entry-form-project-_-data-entry" class="work__img">
-                        <img src="extras/img/work4.jpg" alt="">
-                    </a>
-                    <a href="https://github.com/IamRaunakDey/tic-tac-toe-game" class="work__img">
-                        <img src="extras/img/work5.jpg" alt="">
-                    </a>
-                    <a href="https://github.com/IamRaunakDey/tic-tac-toe-game" class="work__img">
-                        <img src="extras/img/work6.jpg" alt="">
-                    </a>
-                    <a href="" >
-                        <h5 class="section-title" color="red"> ...</h5>
-                    </a>
-                </div>
-            </section>
-
-
-
-            <!-- Coding profiles -->
-<!--             <section class="coding section" id="coding">
-                <h2 class="section-title">Coding Profiles</h2>
-                <div class="coding__container bd-grid">
-                    
-                </div>
-            </section> -->
-            <section class="coding section" id="coding">
-                <h2 class="section-title">Coding Profiles</h2>
-                <div class="about__container bd-grid">
-                    <div class="about__img">                   
-                    <a href="https://leetcode.com/raunakdey1429" class="about__subtitle"><img src="/extras/img/leet.jpg",alt="leetcode"></a></div>
-                    <div>
-                    <a href="https://leetcode.com/raunakdey1429"><h5 class="about__subtitle">Here is my leetcode profile</h5></a>
-                    <p class="about__text">My LeetCode profile showcases my commitment to mastering data structures and algorithms through hands-on problem-solving. With a diverse range of challenges tackled, I continuously refine my coding skills and enhance my understanding of algorithmic concepts. </p>
-                    </div>
-                    </div>
-            </section> 
-
-       <section class="certification section" id="certification">
-           <h2 class="section-title">Certifications</h2>.
-           <div class="about__container bd-grid">
-           <div class="about__subtitle">
-            <a href="https://www.credly.com/users/raunakdey/badges"><h5>Credly Badges</h5></a>
-           </div>
-           <div class="about__text">
-               <p>Here are my some credly badges to showcase my achievements. Please have a look. </p>
-           </div>
-            <div class="about__subtitle">
-            <a href="https://www.testdome.com/certificates/2810c07aecf240138e5cabdd808b8e5c"><h5>Communication certification</h5></a>
-           </div>
-              <div class="about__text"> 
-               <a href="https://www.testdome.com/certificates/2810c07aecf240138e5cabdd808b8e5c" class="testdome-certificate-stamp silver">
-                <span class="testdome-certificate-name">Raunak Dey</span>
-                <span class="testdome-certificate-test-name">Communication</span>
-                <span class="testdome-certificate-card-logo">TestDome<br>Certificate</span>
-            </a>
-            <script>
-                var stylesheet = "https://www.testdome.com/content/certificates/embed.css";
-                link = document.createElement("link");
-                link.href = stylesheet;
-                link.type = "text/css";
-                link.rel = "stylesheet";
-                link.media = "screen,print";
-                document.getElementsByTagName("head")[0].appendChild(link);
-        </script>
-           </div>
-               <a href="" >
-                        <h5 class="section-title" color="red">See More ...</h5>
-                    </a>
-           </div>
-       </section>
-
-
-            <!--===== CONTACT =====-->
-            <section class="contact section" id="contact">
-                <h2 class="section-title">Contact</h2>
-
-                <div class="contact__container bd-grid">
-                    <form  action="https://api.web3forms.com/submit" method="post" class="contact__form">
-                        <input type="hidden" name="access_key" value="6c99e3c3-7ccd-4385-a067-9158f8c2a572">
-                        <input type="text" placeholder="Name" class="contact__input" name="name" required>
-                        <input type="mail" placeholder="Email" class="contact__input" name="email" required>
-                        <textarea placeholder="Enter your message" cols="0" rows="10" class="contact__input" name="message"  required></textarea>
-                        <input type="submit" value="Send" class="contact__button button">
-                        <div id="result"></div>
-                    </form>
-                </div>
-            </section>
-        </main>
-
-        <!--===== FOOTER =====-->
-        <footer class="footer">
-            <p class="footer__title">Raunak Dey</p>
-            <div class="footer__social">
-                <!-- <a href="#" class="footer__icon"><i class='bx bxl-facebook' ></i></a>
-                <a href="#" class="footer__icon"><i class='bx bxl-instagram' ></i></a> -->
-                <a href="https://linkedin.com/in/raunakdey" class="footer__icon"><i class='bx bxl-linkedin' ></i></a>
-                <a href="https://twitter.com/iamraunakdey" class="footer__icon"><i class='bx bxl-twitter' ></i></a>
-            </div>
-            <p class="footer__copy"> Thank you for your visit</p>
-        </footer>
-
-
-        <!--===== SCROLL REVEAL =====-->
-        <script src="https://unpkg.com/scrollreveal"></script>
-
-        <!--===== MAIN JS =====-->
-        <script src="extras/js/main.js"></script>
-    </body>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="extras/js/main.js"></script>
+</body>
 </html>
-
-

@@ -1,80 +1,116 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
 
+/* THEME: follows system by default; icon cycles auto > light > dark */
+const modes=['auto','light','dark'],icons={auto:'◐',light:'☀',dark:'☾'};
+let mode='auto';try{mode=localStorage.getItem('theme')||'auto'}catch(e){}
+function setTheme(m){mode=m;m==='auto'?root.removeAttribute('data-theme'):root.dataset.theme=m;
+  try{localStorage.setItem('theme',m)}catch(e){}
+  $('#theme').textContent=icons[m];$('#theme').title='Theme: '+m+' (click to change)'}
+$('#theme').onclick=()=>setTheme(modes[(modes.indexOf(mode)+1)%3]);
+setTheme(mode);
 
+/* MOBILE NAV */
+$('#burger').onclick=()=>$('#side').classList.toggle('open');
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>$('#side').classList.remove('open')));
 
+/* SCROLL PROGRESS + ACTIVE LINK */
+addEventListener('scroll',()=>{$('#bar').style.width=scrollY/(root.scrollHeight-innerHeight)*100+'%'},{passive:true});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+$$('section[id]').forEach(s=>so.observe(s));
 
-
-
-
-
-/*===== MENU SHOW =====*/ 
-const showMenu = (toggleId, navId) =>{
-    const toggle = document.getElementById(toggleId),
-    nav = document.getElementById(navId)
-
-    if(toggle && nav){
-        toggle.addEventListener('click', ()=>{
-            nav.classList.toggle('show')
-        })
-    }
+/* TYPING EFFECT */
+function type(el,words){
+  if(reduce){el.textContent=words[0];return}
+  let w=0,i=0,del=false;
+  (function tick(){
+    const s=words[w];el.textContent=s.slice(0,i);
+    if(!del&&i===s.length){del=true;return setTimeout(tick,1400)}
+    if(del&&i===0){del=false;w=(w+1)%words.length}
+    i+=del?-1:1;setTimeout(tick,del?40:80);
+  })();
 }
-showMenu('nav-toggle','nav-menu')
 
-/*==================== REMOVE MENU MOBILE ====================*/
-const navLink = document.querySelectorAll('.nav__link')
-
-function linkAction(){
-    const navMenu = document.getElementById('nav-menu')
-    // When we click on each nav__link, we remove the show-menu class
-    navMenu.classList.remove('show')
+/* TEXT SCRAMBLE for section titles */
+function scramble(el){
+  if(reduce)return;const t=el.dataset.t||el.textContent;el.dataset.t=t;let f=0;
+  const id=setInterval(()=>{
+    el.textContent=[...t].map((c,i)=>i<f/2||c===' '?c:'01<>/#_'[Math.random()*8|0]).join('');
+    if(++f>t.length*2){clearInterval(id);el.textContent=t}
+  },30);
 }
-navLink.forEach(n => n.addEventListener('click', linkAction))
 
-/*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
-const sections = document.querySelectorAll('section[id]')
-
-const scrollActive = () =>{
-    const scrollDown = window.scrollY
-
-  sections.forEach(current =>{
-        const sectionHeight = current.offsetHeight,
-              sectionTop = current.offsetTop - 58,
-              sectionId = current.getAttribute('id'),
-              sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
-        
-        if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight){
-            sectionsClass.classList.add('active-link')
-        }else{
-            sectionsClass.classList.remove('active-link')
-        }                                                    
-    })
+/* COMMAND PALETTE (Ctrl/Cmd + K) */
+const acts=[...$$('#nav a').map(a=>({t:'Go to '+a.textContent,f:()=>{location.hash=a.hash}})),{t:'Change theme',f:()=>$('#theme').click()}];
+const po=$('#pal-o'),pi=$('#pal-i'),pl=$('#pal-l');let sel=0,list=[];
+function render(){
+  const q=pi.value.toLowerCase();list=acts.filter(a=>a.t.toLowerCase().includes(q));
+  sel=Math.min(sel,Math.max(list.length-1,0));
+  pl.innerHTML=list.map((a,i)=>`<li class="${i===sel?'sel':''}" data-i="${i}">${esc(a.t)}</li>`).join('');
 }
-window.addEventListener('scroll', scrollActive)
-
-document.addEventListener('DOMContentLoaded', function() {
-  var themeButton = document.getElementById('themeButton');
-  var body = document.body;
-
-  themeButton.addEventListener('click', function() {
-    if (body.classList.contains('dark-theme')) {
-      body.classList.remove('dark-theme');
-      themeButton.textContent = 'Switch to Dark Theme';
-    } else {
-      body.classList.add('dark-theme');
-      themeButton.textContent = 'Switch to Light Theme';
-    }
-  });
+const openP=()=>{po.classList.add('show');pi.value='';sel=0;render();pi.focus()};
+const closeP=()=>po.classList.remove('show');
+const run=i=>{const a=list[i];closeP();a&&a.f()};
+pi.oninput=()=>{sel=0;render()};
+pl.onclick=e=>{const li=e.target.closest('li');li&&run(+li.dataset.i)};
+po.onclick=e=>{if(e.target===po)closeP()};
+$('#pal').onclick=openP;
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();po.classList.contains('show')?closeP():openP();return}
+  if(!po.classList.contains('show'))return;
+  if(e.key==='Escape')closeP();
+  if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,list.length-1);render()}
+  if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);render()}
+  if(e.key==='Enter')run(sel);
 });
 
-/*===== SCROLL REVEAL ANIMATION =====*/
-const sr = ScrollReveal({
-    origin: 'top',
-    distance: '60px',
-    duration: 2000,
-    delay: 200,
-//     reset: true
+/* CARD SPOTLIGHT */
+document.addEventListener('pointermove',e=>{
+  const c=e.target.closest&&e.target.closest('.card');
+  if(c){const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}
 });
 
-sr.reveal('.home__data, .about__img, .skills__subtitle, .skills__text',{}); 
-sr.reveal('.home__img, .about__subtitle, .about__text, .skills__img',{delay: 400}); 
-sr.reveal('.home__social-icon',{ interval: 200}); 
-sr.reveal('.skills__data, .work__img, .contact__input',{interval: 200}); 
+/* CONTACT FORM (Web3Forms + hCaptcha, no page redirect) */
+$('#form').onsubmit=async e=>{
+  e.preventDefault();const f=e.target,m=$('#msg');m.textContent='Sending...';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)});
+    const j=await r.json();
+    if(j.success){m.textContent='Message sent. Thanks!';f.reset();window.hcaptcha&&hcaptcha.reset()}
+    else m.textContent='Could not send: '+(j.message||'please complete the captcha and try again.');
+  }catch(_){m.textContent='Network error. Please try again.'}
+};
+
+/* BUILD PAGE FROM content.json */
+function init(d){
+  document.title=d.name+' | Portfolio';
+  $('#logo').textContent=d.logo;$('#hero-name').textContent=d.name;$('#hero-tag').textContent=d.tagline;
+  $('#yr').textContent=new Date().getFullYear();$('#key').value=d.formKey;
+  type($('#typed'),d.roles);
+  $('#whoami').innerHTML=d.whoami.map(([k,v])=>`<div><b>${esc(k)}</b> ${esc(v)}</div>`).join('');
+  $('#about-text').innerHTML=d.about.map(p=>`<p>${esc(p)}</p>`).join('');
+  $('#skills-list').innerHTML=d.skills.map(g=>`<div class="term"><b class="mono">${esc(g.group)}</b><div class="chips">${g.items.map(i=>`<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('');
+
+  const tags=[...new Set(d.projects.flatMap(p=>p.tags))];
+  $('#filters').innerHTML=['All',...tags].map((t,i)=>`<button class="chip${i?'':' on'}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  $('#proj').innerHTML=d.projects.map(p=>`<a class="card" href="${esc(p.link)}" target="_blank" rel="noopener" data-tags="${esc(p.tags.join('|'))}"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><small class="mono">${p.tags.map(esc).join(', ')}</small></div></a>`).join('');
+  $('#filters').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    $$('#filters .chip').forEach(c=>c.classList.toggle('on',c===b));
+    $$('#proj .card').forEach(c=>c.hidden=!(b.dataset.t==='All'||c.dataset.tags.split('|').includes(b.dataset.t)));
+  };
+  $('#cert-list').innerHTML=d.certs.map(c=>`<a class="card" href="${esc(c.link)}" target="_blank" rel="noopener"><div><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></div></a>`).join('');
+  $('#socials').innerHTML=Object.entries(d.links).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
+  if(d.email){$('#email-line').innerHTML=`Or email me at <a class="ac" href="mailto:${esc(d.email)}">${esc(d.email)}</a>`;acts.push({t:'Copy email',f:()=>navigator.clipboard.writeText(d.email)})}
+  Object.entries(d.links).forEach(([k,v])=>acts.push({t:'Open '+k,f:()=>open(v,'_blank')}));
+
+  /* scroll reveal + title scramble */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    if(e.target.classList.contains('st'))scramble(e.target);
+  }),{threshold:.15});
+  if(!reduce)$$('.st,.card,.term,form').forEach(el=>{el.classList.add('rv');io.observe(el)});
+}
+fetch('extras/data/content.json').then(r=>r.json()).then(init)
+  .catch(()=>{$('#hero-tag').textContent='Could not load content.json. Run with Live Server or deploy to Vercel (file:// blocks it).'});
