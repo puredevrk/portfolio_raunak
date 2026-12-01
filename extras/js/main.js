@@ -94,15 +94,23 @@ function init(d){
 
   const tags=[...new Set(d.projects.flatMap(p=>p.tags))];
   $('#filters').innerHTML=['All',...tags].map((t,i)=>`<button class="chip${i?'':' on'}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
-  $('#proj').innerHTML=d.projects.map(p=>`<a class="card" href="${esc(p.link)}" target="_blank" rel="noopener" data-tags="${esc(p.tags.join('|'))}"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><small class="mono">${p.tags.map(esc).join(', ')}</small></div></a>`).join('');
+  $('#proj').innerHTML=d.projects.map(p=>{const t=p.link?'a':'div';return `<${t} class="card"${p.link?` href="${esc(p.link)}" target="_blank" rel="noopener"`:''} data-tags="${esc(p.tags.join('|'))}">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">`:''}<div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><small class="mono">${p.tags.map(esc).join(', ')}</small></div></${t}>`}).join('');
   $('#filters').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
     $$('#filters .chip').forEach(c=>c.classList.toggle('on',c===b));
     $$('#proj .card').forEach(c=>c.hidden=!(b.dataset.t==='All'||c.dataset.tags.split('|').includes(b.dataset.t)));
   };
-  $('#cert-list').innerHTML=d.certs.map(c=>`<a class="card" href="${esc(c.link)}" target="_blank" rel="noopener"><div><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></div></a>`).join('');
+    $('#cert-list').innerHTML=d.certs.map(c=>c.items
+    ?`<details class="card cert"><summary><h3>${esc(c.title)}</h3><small class="mono">${c.items.length} certificates</small></summary><div class="cert__list">${c.items.map(i=>`<div class="cert__item">${i.image?`<img src="${esc(i.image)}" alt="${esc(i.name)}" loading="lazy">`:''}<div><b>${esc(i.name)}</b><p>${esc(i.issuer)}</p><small>Issued: ${esc(i.issued)}</small><small>${i.expires?'Expires: '+esc(i.expires):'No expiry'}</small></div></div>`).join('')}</div></details>`
+    :`<a class="card" href="${esc(c.link)}" target="_blank" rel="noopener"><div><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></div></a>`).join('');
+  // $('#cert-list').innerHTML=d.certs.map(c=>`<a class="card" href="${esc(c.link)}" target="_blank" rel="noopener"><div><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></div></a>`).join('');
+      // $('#awards').innerHTML=(d.awards||[]).map(g=>`<h3 class="sub mono">${esc(g.group)}</h3><div class="grid">${g.items.map(a=>`<div class="card"><div><h3>${esc(a.title)}</h3><small class="mono">${esc([a.issuer,a.date].filter(Boolean).join(', '))}</small><p>${esc(a.desc)}</p></div></div>`).join('')}</div>`).join('');  
+  //  $('#awards').innerHTML=(d.awards||[]).map(g=>`<h3 class="sub mono">${esc(g.group)}</h3><div class="grid">${g.items.map(a=>`<div class="card">${a.image?`<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`:''}<div><h3>${esc(a.title)}</h3><small class="mono">${esc([a.issuer,a.date].filter(Boolean).join(', '))}</small><p>${esc(a.desc)}</p></div></div>`).join('')}</div>`).join('');
+    $('#awards').innerHTML=`<div class="chips" id="tabs">${(d.awards||[]).map((g,i)=>`<button class="chip${i?'':' on'}" data-i="${i}">${esc(g.group)}</button>`).join('')}</div>`+(d.awards||[]).map((g,i)=>`<div class="grid tabp" data-i="${i}"${i?' hidden':''}>${g.items.map(a=>`<div class="card">${a.image?`<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`:''}<div><h3>${esc(a.title)}</h3><small class="mono">${esc([a.issuer,a.date].filter(Boolean).join(', '))}</small><p>${esc(a.desc)}</p></div></div>`).join('')}</div>`).join('');
+  $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs .chip').forEach(c=>c.classList.toggle('on',c===b));$$('#awards .tabp').forEach(p=>p.hidden=p.dataset.i!==b.dataset.i)};
   $('#socials').innerHTML=Object.entries(d.links).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
   if(d.email){$('#email-line').innerHTML=`Or email me at <a class="ac" href="mailto:${esc(d.email)}">${esc(d.email)}</a>`;acts.push({t:'Copy email',f:()=>navigator.clipboard.writeText(d.email)})}
+  if(d.resume){$('#res-view').href=d.resume;$('#res-dl').href=d.resume;$('#res-view').hidden=$('#res-dl').hidden=false;acts.push({t:'Open resume',f:()=>open(d.resume,'_blank')})}
   Object.entries(d.links).forEach(([k,v])=>acts.push({t:'Open '+k,f:()=>open(v,'_blank')}));
 
   /* scroll reveal + title scramble */

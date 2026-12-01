@@ -1,40 +1,75 @@
 {
   "name": "Raunak Dey",
   "logo": "raunak.dev",
-  "email": "",
+  "email": "raunak.dey.dev@gmail.com",
   "formKey": "6c99e3c3-7ccd-4385-a067-9158f8c2a572",
-  "roles": ["Developer", "Problem solver", "Lifelong learner"],
-  "tagline": "I build clean, practical software and enjoy solving problems with code.",
+  "resume": "extras/data/Raunak_Dey_Resume.pdf",
+  "roles": ["Application Security Engineer", "Oracle Fusion Security specialist", "OCI Security","Backend and AI builder", "Developer", "Problem solver", "Lifelong learner"],
+  "tagline": "I secure enterprise cloud applications: access, roles and compliance. I also build backend and AI projects, and I enjoy solving problems with code.",
   "whoami": [
-    ["role:", "Computer Science Engineer"],
-    ["focus:", "Software development, data structures and algorithms"],
+    ["role:", "Application Security Engineer"],
+    ["domains:", "Application Security, Cloud Security, IAM"],
+    ["platforms:", "Oracle Fusion, OCI, Google Cloud, SAP GRC"],
+    ["controls:", "RBAC, SoD, SSO, MFA, PAM"],
+    ["cloud:", "OCI , Google Cloud, Generative AI"],
     ["status:", "Open to opportunities"]
   ],
   "about": [
-    "I'm a computer science engineer who loves coding, competitive programming and picking up new technologies.",
-    "I treat every project as a chance to learn something new and ship something useful."
-  ],
+  "I'm an Application Security Engineer focused on securing enterprise SaaS and PaaS platforms, with experience in Oracle Fusion, OCI and SAP GRC.",
+  "My work covers identity and access management: role design, user provisioning, SSO and MFA configuration, and segregation of duties analysis to reduce access risk.",
+  "Also experienced with running security audits and compliance checks, working with business and compliance teams to keep controls audit-ready and aligned with regulatory requirements."
+],
   "links": {
-    "github": "https://github.com/iamraunakdey",
-    "linkedin": "https://linkedin.com/in/raunakdey",
+    "github": "https://github.com/IamRaunakDey",
+    "linkedin": "https://www.linkedin.com/in/raunakdey",
     "leetcode": "https://leetcode.com/raunakdey1429",
     "twitter": "https://twitter.com/iamraunakdey"
   },
   "skills": [
-    { "group": "Languages", "items": ["Java", "Python", "JavaScript"] },
+    { "group": "ERP and security", "items": ["Oracle Fusion Security", "SAP GRC", "IAM", "RBAC", "SoD", "SSO", "MFA", "PAM", "AppSec"] },
+    { "group": "Cloud and AI", "items": ["OCI", "Google Cloud", "Generative AI", "LLM prompting"] },
+    { "group": "Languages", "items": ["Python", "Java", "Go", "Kotlin", "C", "SQL", "JavaScript"] },
     { "group": "Web", "items": ["HTML5", "CSS3", "UX/UI"] },
+    { "group": "Frameworks and tools", "items": ["Spring Boot", "Flask", "React", "Docker", "Git", "JIRA", "Linux", "REST APIs"] },
     { "group": "Focus", "items": ["Data structures", "Algorithms", "Problem solving"] }
   ],
   "projects": [
-    { "title": "Simple Banking Application", "desc": "A basic banking app with account operations.", "tags": ["Java"], "image": "extras/img/work1.jpg", "link": "https://github.com/IamRaunakDey/simple-banking-application" },
+    { "title": "Automated Cricket Commentary", "desc": "Generates ball-by-ball commentary using VGG16 for features and an LSTM for sequencing.", "tags": ["Python", "AI"], "image": "", "link": "" },
+    { "title": "Library Management System", "desc": "Backend with CRUD, fine calculation and dynamic JPA filtering.", "tags": ["Java", "Backend"], "image": "", "link": "" },
+    { "title": "Password Manager", "desc": "Desktop app storing credentials with AES-256 (Fernet) encryption and a password generator.", "tags": ["Python", "Security"], "image": "", "link": "" },
+    { "title": "Simple Banking Application", "desc": "A basic banking app with account operations.", "tags": ["Java", "Backend"], "image": "extras/img/work1.jpg", "link": "https://github.com/IamRaunakDey/simple-banking-application" },
     { "title": "Resume Builder", "desc": "Build a simple resume from a form.", "tags": ["Web"], "image": "extras/img/work2.jpg", "link": "https://github.com/IamRaunakDey/Simple-Resume-Builder" },
     { "title": "Quiz App", "desc": "A simple multiple-choice quiz.", "tags": ["Web"], "image": "extras/img/work3.jpg", "link": "https://github.com/IamRaunakDey/simple-quiz-app" },
     { "title": "Data Entry Form", "desc": "An entry form for capturing data.", "tags": ["Web"], "image": "extras/img/work4.jpg", "link": "https://github.com/IamRaunakDey/Entry-form-project-_-data-entry" },
     { "title": "Tic-Tac-Toe", "desc": "Classic two-player game.", "tags": ["Web", "Game"], "image": "extras/img/work5.jpg", "link": "https://github.com/IamRaunakDey/tic-tac-toe-game" }
   ],
+  "awards": [
+  { "group": "Client & Firm Impact", "items": [
+    { "title": "Applause Award", "issuer": "Deloitte", "date": "Aug 2026", "desc": "Client Contribution", "image": "extras/img/awards/award-1.jpg" }
+  ]}
+],
+
   "certs": [
-    { "title": "LeetCode profile", "desc": "Data structures and algorithms practice.", "link": "https://leetcode.com/raunakdey1429" },
+    { "title": "Generative AI and cloud", "items": [
+    { "name": "Google Cloud Gen AI Leader", "issuer": "Google Cloud", "issued": "Feb 2026", "expires": "", "image": "extras/img/certs/gcp-genai-leader.jpg" },
+    { "name": "OCI Generative AI Professional", "issuer": "Oracle", "issued": "Sep 2025", "expires": "", "image": "extras/img/certs/oci-genai.jpg" },
+    { "name": "Google Cloud Digital Leader", "issuer": "Google Cloud", "issued": "Dec 2025", "expires": "", "image": "extras/img/certs/gcp-digital-leader.jpg" },
+    { "name": "OCI Data Science Professional", "issuer": "Oracle", "issued": "Sep 2025", "expires": "", "image": "extras/img/certs/oci-datascience.jpg" }
+    ]},
+    { "title": "ERP and security", "items": [
+    { "name": "Oracle Fusion AI Agent Studio", "issuer": "Oracle", "issued": "Dec 2025", "expires": "", "image": "extras/img/certs/fusion-agent-studio.jpg" },
+    { "name": "Onapsis Platform Admin", "issuer": "Onapsis", "issued": "Dec 2025", "expires": "", "image": "extras/img/certs/onapsis.jpg" },
+    { "name": "Analyst Application Security", "issuer": "Nasscom", "issued": "Jul 2025", "expires": "", "image": "extras/img/certs/nasscom-appsec.jpg" },
+    { "name": "Oracle Data Platform and AI Foundations", "issuer": "Oracle", "issued": "2025", "expires": "", "image": "extras/img/certs/oracle-data-ai.jpg" }
+    ]},
+    { "title": "Core", "items": [
+    { "name": "Scrum Fundamentals Certified", "issuer": "", "issued": "", "expires": "", "image": "" },
+    { "name": "Joy of Computing in Python", "issuer": "NPTEL", "issued": "", "expires": "", "image": "" },
+    { "name": "Java Fundamentals", "issuer": "", "issued": "", "expires": "", "image": "" }
+    ]},
+   
     { "title": "Credly badges", "desc": "Verified badges and achievements.", "link": "https://www.credly.com/users/raunakdey/badges" },
-    { "title": "TestDome: Communication", "desc": "Silver certificate.", "link": "https://www.testdome.com/certificates/2810c07aecf240138e5cabdd808b8e5c" }
+    { "title": "TestDome: Communication", "desc": "Silver certificate.", "link": "https://www.testdome.com/certificates/2810c07aecf240138e5cabdd808b8e5c" },
+    { "title": "LeetCode profile", "desc": "Data structures and algorithms practice.", "link": "https://leetcode.com/raunakdey1429" }
   ]
 }
