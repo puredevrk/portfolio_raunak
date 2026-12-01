@@ -96,3 +96,5 @@ kbd{font:.8rem var(--mono);border:1px solid var(--line);border-radius:4px;paddin
 .cert__item img{border-bottom:1px solid var(--line)}
 .sub{font-size:1rem;color:var(--ac);margin:1.5rem 0 .8rem}
 #awards .card img{object-fit:contain;background:var(--card)}
+.namerow{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+#photo{width:clamp(96px,16vw,160px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid var(--ac);flex:none}

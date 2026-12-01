@@ -4,7 +4,7 @@
   "email": "raunak.dey.dev@gmail.com",
   "formKey": "6c99e3c3-7ccd-4385-a067-9158f8c2a572",
   "resume": "extras/data/Raunak_Dey_Resume.pdf",
-  "roles": ["Application Security Engineer", "Oracle Fusion Security specialist", "OCI Security","Backend and AI builder", "Developer", "Problem solver", "Lifelong learner"],
+  "roles": ["Application Security Engineer", "Oracle Fusion Security specialist", "OCI Security Professional","AI Enthusiast", "Solution Developer", "Problem solver"],
   "tagline": "I secure enterprise cloud applications: access, roles and compliance. I also build backend and AI projects, and I enjoy solving problems with code.",
   "whoami": [
     ["role:", "Application Security Engineer"],
@@ -57,6 +57,7 @@
     { "name": "OCI Data Science Professional", "issuer": "Oracle", "issued": "Sep 2025", "expires": "", "image": "extras/img/certs/oci-datascience.jpg" }
     ]},
     { "title": "ERP and security", "items": [
+    { "name": "Oracle Cloud Infrastructure 2025 Certified Security Professional", "issuer": "Oracle", "issued": "Apr 2026", "expires": "", "image": "extras/img/certs/ora-sec-prof.jpg" },
     { "name": "Oracle Fusion AI Agent Studio", "issuer": "Oracle", "issued": "Dec 2025", "expires": "", "image": "extras/img/certs/fusion-agent-studio.jpg" },
     { "name": "Onapsis Platform Admin", "issuer": "Onapsis", "issued": "Dec 2025", "expires": "", "image": "extras/img/certs/onapsis.jpg" },
     { "name": "Analyst Application Security", "issuer": "Nasscom", "issued": "Jul 2025", "expires": "", "image": "extras/img/certs/nasscom-appsec.jpg" },
