@@ -17,8 +17,17 @@ $$('#nav a').forEach(a=>a.addEventListener('click',()=>$('#side').classList.remo
 
 /* SCROLL PROGRESS + ACTIVE LINK */
 addEventListener('scroll',()=>{$('#bar').style.width=scrollY/(root.scrollHeight-innerHeight)*100+'%'},{passive:true});
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const links=$$('#nav a, #top-nav a');
+  links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));
+  $('#side').classList.toggle('home-view',e.target.id==='home');
+}),{rootMargin:'-40% 0px -55% 0px'});
 $$('section[id]').forEach(s=>so.observe(s));
+$('#nav-trigger').addEventListener('pointerenter',()=>$('#side').classList.add('menu-open'));
+$('#side').addEventListener('pointerleave',()=>$('#side').classList.remove('menu-open'));
+$('#nav-trigger').addEventListener('focus',()=>$('#side').classList.add('menu-open'));
+$$('#nav a, #top-nav a').forEach(a=>a.addEventListener('click',()=>$('#side').classList.remove('open','menu-open')));
 
 /* TYPING EFFECT */
 function type(el,words){
@@ -90,6 +99,17 @@ function init(d){
   type($('#typed'),d.roles);
   $('#whoami').innerHTML=d.whoami.map(([k,v])=>`<div><b>${esc(k)}</b> ${esc(v)}</div>`).join('');
   $('#about-text').innerHTML=d.about.map(p=>`<p>${esc(p)}</p>`).join('');
+  $('#experience-list').innerHTML=(d.experience||[]).map(e=>`<article class="experience">
+    <div class="experience__company">
+      <h3>${esc(e.company)}</h3>
+      <p class="mono">${esc(e.timeline)}</p>
+      ${e.location?`<small>${esc(e.location)}</small>`:''}
+    </div>
+    <div class="experience__details">
+      <h3>${esc(e.role)}</h3>
+      <ul>${e.details.map(detail=>`<li>${esc(detail)}</li>`).join('')}</ul>
+    </div>
+  </article>`).join('');
   $('#skills-list').innerHTML=d.skills.map(g=>`<div class="term"><b class="mono">${esc(g.group)}</b><div class="chips">${g.items.map(i=>`<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('');
 
   const tags=[...new Set(d.projects.flatMap(p=>p.tags))];
@@ -108,7 +128,7 @@ function init(d){
   //  $('#awards').innerHTML=(d.awards||[]).map(g=>`<h3 class="sub mono">${esc(g.group)}</h3><div class="grid">${g.items.map(a=>`<div class="card">${a.image?`<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`:''}<div><h3>${esc(a.title)}</h3><small class="mono">${esc([a.issuer,a.date].filter(Boolean).join(', '))}</small><p>${esc(a.desc)}</p></div></div>`).join('')}</div>`).join('');
     $('#awards').innerHTML=`<div class="chips" id="tabs">${(d.awards||[]).map((g,i)=>`<button class="chip${i?'':' on'}" data-i="${i}">${esc(g.group)}</button>`).join('')}</div>`+(d.awards||[]).map((g,i)=>`<div class="grid tabp" data-i="${i}"${i?' hidden':''}>${g.items.map(a=>`<div class="card">${a.image?`<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`:''}<div><h3>${esc(a.title)}</h3><small class="mono">${esc([a.issuer,a.date].filter(Boolean).join(', '))}</small><p>${esc(a.desc)}</p></div></div>`).join('')}</div>`).join('');
   $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs .chip').forEach(c=>c.classList.toggle('on',c===b));$$('#awards .tabp').forEach(p=>p.hidden=p.dataset.i!==b.dataset.i)};
-  $('#socials').innerHTML=Object.entries(d.links).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
+  $('#footer-socials').innerHTML=Object.entries(d.links).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
   if(d.email){$('#email-line').innerHTML=`Or email me at <a class="ac" href="mailto:${esc(d.email)}">${esc(d.email)}</a>`;acts.push({t:'Copy email',f:()=>navigator.clipboard.writeText(d.email)})}
   if(d.resume){$('#res-view').href=d.resume;$('#res-dl').href=d.resume;$('#res-view').hidden=$('#res-dl').hidden=false;acts.push({t:'Open resume',f:()=>open(d.resume,'_blank')})}
   Object.entries(d.links).forEach(([k,v])=>acts.push({t:'Open '+k,f:()=>open(v,'_blank')}));
