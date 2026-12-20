@@ -3,7 +3,7 @@
   "logo": "raunak.dev",
   "email": "raunak.dey.dev@gmail.com",
   "formKey": "6c99e3c3-7ccd-4385-a067-9158f8c2a572",
-  "resume": "extras/data/Raunak_Dey_Resume.pdf",
+  "resume": "extras/data/Raunak_dey_Resume.pdf",
   "roles": ["Application Security Engineer", "Oracle Fusion Security specialist", "OCI Security Professional","AI Enthusiast", "Solution Developer", "Problem solver"],
   "tagline": "I secure enterprise cloud applications: access, roles and compliance. I also build backend and AI projects, and I enjoy solving problems with code.",
   "whoami": [
@@ -19,6 +19,20 @@
   "My work covers identity and access management: role design, user provisioning, SSO and MFA configuration, and segregation of duties analysis to reduce access risk.",
   "Also experienced with running security audits and compliance checks, working with business and compliance teams to keep controls audit-ready and aligned with regulatory requirements."
 ],
+  "experience": [
+    {
+      "company": "Deloitte",
+      "role": "Managed Services Engineer 1",
+      "location": "Hyderabad, India",
+      "timeline": "Sep 2025 - Present",
+      "details": [
+        "Specializing in Oracle Fusion Security and SaaS Security management for enterprise clients.",
+        "Managing user access, Identity and Access Management (IAM), and Single Sign-On (SSO) configurations.",
+        "Implementing Role-Based Access Control (RBAC) and conducting Segregation of Duties (SoD) analysis to mitigate risk.",
+        "Performing security audits and compliance checks within cloud-based ERP environments."
+      ]
+    }
+  ],
   "links": {
     "github": "https://github.com/IamRaunakDey",
     "linkedin": "https://www.linkedin.com/in/raunakdey",
@@ -45,7 +59,8 @@
   ],
   "awards": [
   { "group": "Client & Firm Impact", "items": [
-    { "title": "Applause Award", "issuer": "Deloitte", "date": "Aug 2026", "desc": "Client Contribution", "image": "extras/img/awards/award-1.jpg" }
+    { "title": "Applause Award", "issuer": "Deloitte", "date": "Aug 2026", "desc": "Client Contribution", "image": "extras/img/awards/award-1.jpg" },
+    { "title": "High Five Award", "issuer": "Deloitte", "date": "Oct 2026", "desc": "Client Contribution", "image": "extras/img/awards/award-2.jpg" }
   ]}
 ],
 

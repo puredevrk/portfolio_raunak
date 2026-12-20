@@ -13,18 +13,25 @@
 <body>
 <div id="bar"></div>
 
-<aside class="side" id="side">
+<aside class="side home-view" id="side">
   <div class="side__head">
-    <a href="#home" class="logo" id="logo">raunak.dev</a>
+    <div class="brand-nav">
+      <button id="nav-trigger" aria-label="Show sections" title="Browse sections">&gt;</button>
+      <a href="#home" class="logo" id="logo">raunak.dev</a>
+      <nav id="nav">
+        <a href="#home"><span>Home</span></a><a href="#about"><span>About</span></a><a href="#experience"><span>Experience</span></a><a href="#skills"><span>Skills</span></a>
+        <a href="#work"><span>Projects</span></a><a href="#recognition"><span>Recognition</span></a>
+        <a href="#certs"><span>Certification</span></a><a href="#contact"><span>Contact</span></a>
+      </nav>
+    </div>
     <button id="burger" aria-label="Menu">☰</button>
   </div>
-  <nav id="nav">
-    <a href="#home">home</a><a href="#about">about</a><a href="#skills">skills</a>
-    <a href="#recognition">recognition</a>
-    <a href="#work">projects</a><a href="#certs">certifications</a><a href="#contact">contact</a>
+  <nav id="top-nav">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
+    <a href="#work">Projects</a><a href="#recognition">Recognition</a>
+    <a href="#certs">Certification</a><a href="#contact">Contact</a>
   </nav>
   <div class="side__foot">
-    <div id="socials"></div>
     <div class="tools">
       <button id="pal" title="Command palette">Ctrl K</button>
       <button id="theme" aria-label="Change theme"></button>
@@ -34,10 +41,10 @@
 
 <main>
   <section id="home" class="hero">
-    <p class="mono ac">hello, world</p>
+    <p class="mono ac greeting">Hello!!!</p>
     <!-- <h1 id="hero-name">Raunak Dey</h1> -->
     <div class="namerow"><h1 id="hero-name">Raunak Dey</h1><img id="photo" src="extras/img/profile1.jpg" alt="Raunak Dey" onerror="this.remove()"></div>
-    <p class="role mono">I'm a <span id="typed"></span><i class="cur"></i></p>
+    <p class="role mono">I'm <span id="typed"></span><i class="cur"></i></p>
     <p id="hero-tag" class="mut"></p>
     <div class="cta"><a class="btn" href="#work">View projects</a><a class="btn ghost" href="#contact">Get in touch</a><a class="btn ghost" id="res-view" target="_blank" rel="noopener" hidden>Resume</a><a class="btn ghost" id="res-dl" download aria-label="Download resume" title="Download resume" hidden>&#11015;</a></div>
   </section>
@@ -48,6 +55,11 @@
       <div class="mono"><b>$</b> whoami</div><div id="whoami" class="mono mut"></div>
     </div>
     <div id="about-text"></div>
+  </section>
+
+  <section id="experience">
+    <h2 class="st">Experience</h2>
+    <div id="experience-list"></div>
   </section>
 
   <section id="skills">
@@ -86,7 +98,10 @@
   </section>
 </main>
 
-<footer>© <span id="yr"></span> Raunak Dey. Press <kbd>Ctrl K</kbd> to jump anywhere.</footer>
+<footer>
+  <span>© <span id="yr"></span> Raunak Dey.</span>
+  <div id="footer-socials"></div>
+</footer>
 
 <div id="pal-o"><div class="pal">
   <input id="pal-i" placeholder="Type a command..." autocomplete="off"><ul id="pal-l"></ul>
