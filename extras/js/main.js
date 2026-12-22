@@ -3,12 +3,13 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
 
 /* THEME: follows system by default; icon cycles auto > light > dark */
-const modes=['auto','light','dark'],icons={auto:'◐',light:'☀',dark:'☾'};
+const modes=['light','dark'],icons={auto:'◐',light:'☀',dark:'☾'};
 let mode='auto';try{mode=localStorage.getItem('theme')||'auto'}catch(e){}
 function setTheme(m){mode=m;m==='auto'?root.removeAttribute('data-theme'):root.dataset.theme=m;
   try{localStorage.setItem('theme',m)}catch(e){}
   $('#theme').textContent=icons[m];$('#theme').title='Theme: '+m+' (click to change)'}
-$('#theme').onclick=()=>setTheme(modes[(modes.indexOf(mode)+1)%3]);
+const systemDark=matchMedia('(prefers-color-scheme: dark)');
+$('#theme').onclick=()=>setTheme(mode==='auto'?(systemDark.matches?'light':'dark'):modes[(modes.indexOf(mode)+1)%2]);
 setTheme(mode);
 
 /* MOBILE NAV */
@@ -130,7 +131,7 @@ function init(d){
   $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs .chip').forEach(c=>c.classList.toggle('on',c===b));$$('#awards .tabp').forEach(p=>p.hidden=p.dataset.i!==b.dataset.i)};
   $('#footer-socials').innerHTML=Object.entries(d.links).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
   if(d.email){$('#email-line').innerHTML=`Or email me at <a class="ac" href="mailto:${esc(d.email)}">${esc(d.email)}</a>`;acts.push({t:'Copy email',f:()=>navigator.clipboard.writeText(d.email)})}
-  if(d.resume){$('#res-view').href=d.resume;$('#res-dl').href=d.resume;$('#res-view').hidden=$('#res-dl').hidden=false;acts.push({t:'Open resume',f:()=>open(d.resume,'_blank')})}
+  if(d.resume){$('#res-view').href=d.resume;$('#res-dl').href=d.resume;$('#resume-pair').hidden=false;acts.push({t:'Open resume',f:()=>open(d.resume,'_blank')})}
   Object.entries(d.links).forEach(([k,v])=>acts.push({t:'Open '+k,f:()=>open(v,'_blank')}));
 
   /* scroll reveal + title scramble */
