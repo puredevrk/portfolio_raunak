@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="extras/img/raunak-mark.svg">
-<link rel="stylesheet" href="extras/css/styles.css">
+<link rel="stylesheet" href="extras/css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -40,17 +40,25 @@
   <div class="side__foot">
     <div class="tools">
       <button id="pal" title="Command palette">Ctrl K</button>
+      <button id="simple-mode" type="button" aria-pressed="false">CV Mode</button>
       <button id="theme" aria-label="Change theme"></button>
     </div>
   </div>
 </aside>
 
 <main>
+  <section id="recruiter-summary" aria-labelledby="cv-name" hidden>
+    <div id="recruiter-content"></div>
+  </section>
+
   <section id="home" class="hero">
-    <p class="mono ac greeting">Hello!!!</p>
-    <!-- <h1 id="hero-name">Raunak Dey</h1> -->
-    <div class="namerow"><h1 id="hero-name">Raunak Dey</h1><img id="photo" src="extras/img/profile1.jpg" alt="Raunak Dey" onerror="this.remove()"></div>
-    <p class="role mono">I'm <span id="typed"></span><span class="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="pen-body" d="m5 18 2.1-5.1 8.7-9.2a2.4 2.4 0 0 1 3.4 3.4L10 16.3 5 18Z"/><path class="pen-detail" d="m7.1 12.9 4 4M5 18l6.1-.9"/><path class="pen-clip" d="m15.8 5.2 3 3"/></svg></span></p>
+    <div class="namerow">
+      <div class="hero__intro">
+        <h1 id="hero-name">Raunak Dey</h1>
+        <p class="role mono">Hey, I'm <span id="typed"></span><span class="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="pen-body" d="m5 18 2.1-5.1 8.7-9.2a2.4 2.4 0 0 1 3.4 3.4L10 16.3 5 18Z"/><path class="pen-detail" d="m7.1 12.9 4 4M5 18l6.1-.9"/><path class="pen-clip" d="m15.8 5.2 3 3"/></svg></span></p>
+      </div>
+      <img id="photo" src="extras/img/profile1.jpg" alt="Raunak Dey" onerror="this.remove()">
+    </div>
     <p id="hero-tag" class="mut"></p>
     <div class="cta"><a class="btn" href="#work">View projects</a><a class="btn ghost" href="#contact">Get in touch</a><span class="resume-pair" id="resume-pair" hidden><a class="btn ghost" id="res-view" target="_blank" rel="noopener">Resume</a><a class="btn ghost" id="res-dl" download aria-label="Download resume" title="Download resume">&#11015;</a></span></div>
   </section>
@@ -114,6 +122,6 @@
 </div></div>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>
-<script src="extras/js/main.js?v=2"></script>
+<script src="extras/js/main.js?v=8"></script>
 </body>
 </html>

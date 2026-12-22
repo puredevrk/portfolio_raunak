@@ -1,7 +1,7 @@
 # Raunak Dey | Portfolio
 
 Personal portfolio website for an Application Security Engineer (AppSec, Cloud Security, IAM).
-A single-page, static site with no build step. All content lives in one JSON file.
+A static site with no build step. Portfolio and recruiter CV content are maintained in separate JSON files.
 
 **Live site:** https://portfolio-raunak-alpha.vercel.app
 
@@ -14,6 +14,7 @@ A single-page, static site with no build step. All content lives in one JSON fil
 - Project filter by tag
 - Certifications grouped into expandable cards, each with issuer, dates and an image
 - Awards and appreciation section with tabs for each group
+- Compact recruiter CV view at `/?view=cv` with independently editable content
 - Resume button (opens in a new tab) with a download icon
 - Contact form using Web3Forms with hCaptcha and a honeypot field, submitted without leaving the page
 - Respects `prefers-reduced-motion`
@@ -36,7 +37,8 @@ Fonts: Inter and JetBrains Mono (Google Fonts). Hosted on Vercel.
     ├── js
     │   └── main.js
     ├── data
-    │   ├── content.json      <- all site content
+    │   ├── content.json      <- full portfolio content
+    │   ├── content2.json     <- compact recruiter CV content
     │   └── resume.pdf        <- resume shown on the site
     └── img
         ├── work1.jpg ...     <- project images
@@ -44,7 +46,7 @@ Fonts: Inter and JetBrains Mono (Google Fonts). Hosted on Vercel.
         └── awards/           <- award images
 ```
 
-`index.html`, `styles.css` and `main.js` rarely need changes. Edit `content.json` to update the site.
+Edit `content.json` for the full portfolio and `content2.json` for the compact CV view. The CV view is available at `/?view=cv` and from the header's CV Mode button.
 
 ## Run locally
 

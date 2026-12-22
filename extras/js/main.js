@@ -32,14 +32,16 @@ $$('#nav a, #top-nav a').forEach(a=>a.addEventListener('click',()=>$('#side').cl
 
 /* TYPING EFFECT */
 function type(el,words){
-  if(reduce){el.textContent=words[0];return}
+  if(reduce){el.textContent=words[0];return ()=>{}}
   let w=0,i=0,del=false;
+  let timer;
   (function tick(){
     const s=words[w];el.textContent=s.slice(0,i);
-    if(!del&&i===s.length){del=true;return setTimeout(tick,1400)}
+    if(!del&&i===s.length){del=true;timer=setTimeout(tick,900);return}
     if(del&&i===0){del=false;w=(w+1)%words.length}
-    i+=del?-1:1;setTimeout(tick,del?40:80);
+    i+=del?-1:1;timer=setTimeout(tick,del?28:55);
   })();
+  return ()=>clearTimeout(timer);
 }
 
 /* TEXT SCRAMBLE for section titles */
@@ -52,10 +54,12 @@ function scramble(el){
 }
 
 /* COMMAND PALETTE (Ctrl/Cmd + K) */
-const acts=[...$$('#nav a').map(a=>({t:'Go to '+a.textContent,f:()=>{location.hash=a.hash}})),{t:'Change theme',f:()=>$('#theme').click()}];
+const modeAction={t:'Open CV Mode',f:()=>$('#simple-mode').click(),cv:true};
+const themeAction={t:'Change theme',f:()=>$('#theme').click(),cv:true};
+const acts=[modeAction,themeAction,...$$('#nav a').map(a=>({t:'Go to '+a.textContent,f:()=>{location.hash=a.hash}}))];
 const po=$('#pal-o'),pi=$('#pal-i'),pl=$('#pal-l');let sel=0,list=[];
 function render(){
-  const q=pi.value.toLowerCase();list=acts.filter(a=>a.t.toLowerCase().includes(q));
+  const q=pi.value.toLowerCase();list=acts.filter(a=>a.t.toLowerCase().includes(q)&&(!root.classList.contains('cv-mode')||a.cv));
   sel=Math.min(sel,Math.max(list.length-1,0));
   pl.innerHTML=list.map((a,i)=>`<li class="${i===sel?'sel':''}" data-i="${i}">${esc(a.t)}</li>`).join('');
 }
@@ -92,12 +96,76 @@ $('#form').onsubmit=async e=>{
   }catch(_){m.textContent='Network error. Please try again.'}
 };
 
+function renderCv(d){
+  const profile=d.profile;
+  const links=d.links||{};
+  $('#recruiter-content').innerHTML=`
+    <div class="cv-page">
+      <header class="cv-page__header">
+        <div>
+          <p class="cv-page__availability">${esc(profile.availability)}</p>
+          <h1 id="cv-name">${esc(profile.name)}</h1>
+          <p class="cv-page__role">${esc(profile.role)}</p>
+        </div>
+        ${links.resume?`<a class="btn" href="${esc(links.resume)}" target="_blank" rel="noopener">View résumé</a>`:''}
+      </header>
+      <div class="cv-page__sections">
+        <section class="cv-block cv-block--experience">
+          <h2>Experience</h2>
+          ${(d.experience||[]).map(e=>`<article class="cv-entry">
+            <div class="cv-entry__heading"><div><h3>${esc(e.company)}</h3><span>${esc(e.role)}</span></div><p>${esc(e.timeline)}${e.location?' · '+esc(e.location):''}</p></div>
+            <p class="cv-entry__summary">${esc(e.summary)}</p>
+          </article>`).join('')}
+        </section>
+        <section class="cv-block">
+          <h2>Skills</h2>
+          <div class="cv-skills">${(d.skills||[]).map(skill=>`<span>${esc(skill)}</span>`).join('')}</div>
+        </section>
+        <section class="cv-block">
+          <h2>Selected projects</h2>
+          <div class="cv-projects">${(d.projects||[]).map(p=>`${p.url?`<a class="cv-project" href="${esc(p.url)}" target="_blank" rel="noopener">`:'<article class="cv-project">'}
+            <h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><small>${esc(p.stack)}</small>
+          ${p.url?'</a>':'</article>'}`).join('')}</div>
+        </section>
+        <section class="cv-block">
+          <h2>Recognition</h2>
+          <div class="cv-recognition">${(d.recognition||[]).map(a=>`<article><h3>${esc(a.title)}</h3><p>${esc([a.issuer,a.date].filter(Boolean).join(' · '))}</p></article>`).join('')}</div>
+        </section>
+      </div>
+      <nav class="cv-page__links" aria-label="Contact links">
+        ${links.linkedin?`<a href="${esc(links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`:''}
+        ${links.email?`<a href="mailto:${esc(links.email)}">Email</a>`:''}
+      </nav>
+    </div>`;
+}
+
 /* BUILD PAGE FROM content.json */
-function init(d){
+function init(d,cvData){
   document.title=d.name+' | Portfolio';
   $('#logo').textContent=d.logo;$('#hero-name').textContent=d.name;$('#hero-tag').textContent=d.tagline;
   $('#yr').textContent=new Date().getFullYear();$('#key').value=d.formKey;
-  type($('#typed'),d.roles);
+  let stopTyping=type($('#typed'),d.roles);
+  const simpleButton=$('#simple-mode'),cursor=$('.cur');
+  renderCv(cvData);
+  const setCvMode=(enabled,updateUrl)=>{
+    root.classList.toggle('cv-mode',enabled);
+    $('#recruiter-summary').hidden=!enabled;
+    document.title=enabled?cvData.profile.name+' | CV':d.name+' | Portfolio';
+    simpleButton.textContent=enabled?'Full Portfolio':'CV Mode';
+    simpleButton.setAttribute('aria-pressed',String(enabled));
+    modeAction.t=enabled?'Return to Full Portfolio':'Open CV Mode';
+    if(enabled){stopTyping();$('#typed').textContent=d.roles[0];cursor.hidden=true}
+    else{cursor.hidden=false;stopTyping=type($('#typed'),d.roles)}
+    if(updateUrl){
+      const url=new URL(location.href);
+      if(enabled)url.searchParams.set('view','cv');
+      else url.searchParams.delete('view');
+      if(url.href!==location.href)history.pushState({},'',url);
+    }
+  };
+  simpleButton.onclick=()=>setCvMode(!root.classList.contains('cv-mode'),true);
+  addEventListener('popstate',()=>setCvMode(new URLSearchParams(location.search).get('view')==='cv',false));
+  if(new URLSearchParams(location.search).get('view')==='cv')setCvMode(true,false);
   $('#whoami').innerHTML=d.whoami.map(([k,v])=>`<div><b>${esc(k)}</b> ${esc(v)}</div>`).join('');
   $('#about-text').innerHTML=d.about.map(p=>`<p>${esc(p)}</p>`).join('');
   $('#experience-list').innerHTML=(d.experience||[]).map(e=>`<article class="experience">
@@ -130,9 +198,9 @@ function init(d){
     $('#awards').innerHTML=`<div class="chips" id="tabs">${(d.awards||[]).map((g,i)=>`<button class="chip${i?'':' on'}" data-i="${i}">${esc(g.group)}</button>`).join('')}</div>`+(d.awards||[]).map((g,i)=>`<div class="grid tabp" data-i="${i}"${i?' hidden':''}>${g.items.map(a=>`<div class="card">${a.image?`<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`:''}<div><h3>${esc(a.title)}</h3><small class="mono">${esc([a.issuer,a.date].filter(Boolean).join(', '))}</small><p>${esc(a.desc)}</p></div></div>`).join('')}</div>`).join('');
   $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs .chip').forEach(c=>c.classList.toggle('on',c===b));$$('#awards .tabp').forEach(p=>p.hidden=p.dataset.i!==b.dataset.i)};
   $('#footer-socials').innerHTML=Object.entries(d.links).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
-  if(d.email){$('#email-line').innerHTML=`Or email me at <a class="ac" href="mailto:${esc(d.email)}">${esc(d.email)}</a>`;acts.push({t:'Copy email',f:()=>navigator.clipboard.writeText(d.email)})}
-  if(d.resume){$('#res-view').href=d.resume;$('#res-dl').href=d.resume;$('#resume-pair').hidden=false;acts.push({t:'Open resume',f:()=>open(d.resume,'_blank')})}
-  Object.entries(d.links).forEach(([k,v])=>acts.push({t:'Open '+k,f:()=>open(v,'_blank')}));
+  if(d.email){$('#email-line').innerHTML=`Or email me at <a class="ac" href="mailto:${esc(d.email)}">${esc(d.email)}</a>`;acts.push({t:'Copy email',f:()=>navigator.clipboard.writeText(d.email),simple:true})}
+  if(d.resume){$('#res-view').href=d.resume;$('#res-dl').href=d.resume;$('#resume-pair').hidden=false;acts.push({t:'Open resume',f:()=>open(d.resume,'_blank'),simple:true})}
+  Object.entries(d.links).forEach(([k,v])=>acts.push({t:'Open '+k,f:()=>open(v,'_blank'),simple:k==='linkedin'}));
 
   /* scroll reveal + title scramble */
   const io=new IntersectionObserver(es=>es.forEach(e=>{
@@ -141,5 +209,12 @@ function init(d){
   }),{threshold:.15});
   if(!reduce)$$('.st,.card,.term,form').forEach(el=>{el.classList.add('rv');io.observe(el)});
 }
-fetch('extras/data/content.json').then(r=>r.json()).then(init)
-  .catch(()=>{$('#hero-tag').textContent='Could not load content.json. Run with Live Server or deploy to Vercel (file:// blocks it).'});
+Promise.all([
+  fetch('extras/data/content.json').then(r=>r.json()),
+  fetch('extras/data/content2.json').then(r=>r.json())
+]).then(([d,cvData])=>init(d,cvData))
+  .catch(error=>{
+    console.error('Could not load portfolio content.',error);
+    $('#hero-tag').textContent='Could not load portfolio content. Run with Live Server or deploy to Vercel (file:// blocks it).';
+    $('#recruiter-content').textContent='Could not load CV content.';
+  });

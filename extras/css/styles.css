@@ -33,6 +33,7 @@ button:hover,button:focus-visible,a:focus-visible{border-color:var(--ac);color:v
 #socials a:hover{color:var(--ac)}
 .tools{display:flex;gap:.5rem}
 #pal{font:.75rem var(--mono)}
+@media(min-width:900px){#simple-mode{font-size:.75rem;white-space:nowrap}}
 @media(max-width:899px){.side.open #top-nav,.side.open .side__foot{display:flex;flex-direction:column;padding-top:1rem}}
 @media(min-width:900px){
  .side{inset:0 0 auto 0;height:58px;padding:.6rem 1.5rem;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.25rem;border:0;border-bottom:1px solid var(--line)}
@@ -63,6 +64,8 @@ main{padding-top:56px}@media(min-width:900px){main{padding-top:58px}}
 .hero{min-height:92svh;display:flex;flex-direction:column;justify-content:center;gap:.8rem}
 h1{font-size:clamp(2.6rem,8vw,4.8rem);line-height:1.05;letter-spacing:-.03em}
 .role{font-size:clamp(1.1rem,3vw,1.5rem)}
+.hero__intro{min-width:0}
+.hero__intro .role{margin-top:.65rem}
 .greeting{font-size:1.35rem}
 .cur{display:inline-flex;width:1.05em;height:1.05em;margin-left:.2em;vertical-align:-.15em;color:#16834a}
 .cur svg{width:100%;height:100%;overflow:visible}
@@ -133,6 +136,7 @@ kbd{font:.8rem var(--mono);border:1px solid var(--line);border-radius:4px;paddin
 #awards .card img{object-fit:contain;background:var(--card)}
 .namerow{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
 #photo{width:clamp(96px,16vw,160px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid var(--ac);flex:none}
+@media(max-width:599px){.namerow{gap:1rem}h1{font-size:clamp(1.75rem,8vw,2.5rem)}#photo{width:clamp(68px,22vw,104px)}}
 
 .experience{display:grid;grid-template-columns:minmax(180px,.34fr) 1fr;gap:2rem;padding:1.5rem 0;border-top:1px solid var(--line)}
 .experience:first-child{border-top:0;padding-top:.25rem}
@@ -140,3 +144,52 @@ kbd{font:.8rem var(--mono);border:1px solid var(--line);border-radius:4px;paddin
 .experience__details h3{font-size:1.05rem;margin-bottom:.55rem}
 .experience__details ul{padding-left:1.15rem;color:var(--mut)}.experience__details li+li{margin-top:.35rem}
 @media(max-width:599px){.experience{grid-template-columns:1fr;gap:.8rem}}
+
+html.cv-mode{scroll-behavior:auto}
+html.cv-mode body{font-size:15px;background-image:none}
+html.cv-mode #bar,
+html.cv-mode .side__head,
+html.cv-mode #top-nav,
+html.cv-mode footer,
+html.cv-mode main>section:not(#recruiter-summary){display:none}
+html.cv-mode .side{display:flex;justify-content:flex-end;height:auto;min-height:58px;padding:.5rem 1rem}
+html.cv-mode .side__foot{display:flex;position:static;padding:0}
+html.cv-mode .tools{align-items:center}
+html.cv-mode main{min-height:100svh;padding-top:58px}
+html.cv-mode #recruiter-summary{display:block;width:min(960px,100%);min-height:calc(100svh - 58px);padding:clamp(1.5rem,5vh,3rem) 1.5rem 2rem;margin:0 auto}
+.cv-page{display:grid;gap:1.1rem}
+.cv-page__header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.cv-page__availability{color:var(--ac);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cv-page__header h1{margin-top:.25rem;font-size:clamp(2rem,4vw,3rem)}
+.cv-page__role{color:var(--mut);font-size:1.08rem}
+.cv-page__sections{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 2rem}
+.cv-block h2{margin-bottom:.55rem;font-size:1rem}
+.cv-block h2::before{content:'';display:inline-block;width:.35rem;height:.85rem;margin-right:.5rem;border-radius:2px;background:var(--ac);vertical-align:-.08em}
+.cv-block--experience{grid-column:1/-1}
+.cv-entry{padding:.65rem 0;border-top:1px solid var(--line)}
+.cv-entry:first-of-type{padding-top:.1rem;border-top:0}
+.cv-entry__heading{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.cv-entry__heading h3{display:inline;font-size:.95rem}
+.cv-entry__heading span,.cv-entry__heading>p,.cv-entry__summary{color:var(--mut);font-size:.86rem}
+.cv-entry__heading span{margin-left:.45rem}
+.cv-entry__summary{margin-top:.2rem}
+.cv-skills{display:flex;flex-wrap:wrap;gap:.4rem}
+.cv-skills span{padding:.2rem .55rem;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.78rem}
+.cv-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.cv-project{display:block;padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.cv-project h3,.cv-recognition h3{font-size:.87rem}
+.cv-project p,.cv-recognition p{color:var(--mut);font-size:.8rem;line-height:1.45}
+.cv-project small{color:var(--ac);font-size:.75rem}
+.cv-recognition{display:flex;flex-wrap:wrap;gap:.6rem}
+.cv-recognition article{flex:1 1 130px;padding:.55rem .65rem;border-left:2px solid var(--ac);background:var(--card)}
+.cv-page__links{display:flex;gap:1rem;padding-top:.7rem;border-top:1px solid var(--line);font-size:.85rem}
+.cv-page__links a:hover,.cv-project:hover{color:var(--ac);border-color:var(--ac)}
+@media(max-width:899px){
+ html.cv-mode .side{min-height:50px;padding:.4rem .6rem}
+ html.cv-mode main{padding-top:50px}
+ html.cv-mode #recruiter-summary{min-height:calc(100svh - 50px);padding:1.25rem 1rem 2rem}
+ .cv-page__sections{grid-template-columns:1fr;gap:1rem}
+ .cv-block--experience{grid-column:auto}
+ .cv-entry__heading{align-items:flex-start;flex-direction:column;gap:0}
+ .cv-entry__heading span{margin-left:0}
+}

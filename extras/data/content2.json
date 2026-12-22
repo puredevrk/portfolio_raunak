@@ -1,0 +1,58 @@
+{
+  "profile": {
+    "name": "Raunak Dey",
+    "role": "Application Security Engineer",
+    "availability": "Open to opportunities"
+  },
+  "experience": [
+    {
+      "company": "Deloitte",
+      "role": "Managed Services Engineer 1",
+      "timeline": "Sep 2025 - Present",
+      "location": "Hyderabad, India",
+      "summary": "Oracle Fusion Security, IAM/SSO, RBAC/SoD, and security audits for enterprise cloud ERP."
+    }
+  ],
+  "skills": [
+    "Oracle Fusion Security",
+    "IAM / SSO",
+    "RBAC / SoD",
+    "SAP GRC",
+    "OCI",
+    "Google Cloud"
+  ],
+  "projects": [
+    {
+      "title": "Automated Cricket Commentary",
+      "summary": "Generates ball-by-ball commentary using VGG16 features and LSTM sequencing.",
+      "stack": "Python · AI"
+    },
+    {
+      "title": "Library Management System",
+      "summary": "Backend CRUD, fine calculation, and dynamic JPA filtering.",
+      "stack": "Java · Backend"
+    },
+    {
+      "title": "Password Manager",
+      "summary": "Encrypted desktop credential storage with a password generator.",
+      "stack": "Python · Security"
+    }
+  ],
+  "recognition": [
+    {
+      "title": "Applause Award",
+      "issuer": "Deloitte",
+      "date": "Aug 2026"
+    },
+    {
+      "title": "High Five Award",
+      "issuer": "Deloitte",
+      "date": "Oct 2026"
+    }
+  ],
+  "links": {
+    "resume": "extras/data/Raunak_dey_Resume.pdf",
+    "email": "raunak.dey.dev@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/raunakdey"
+  }
+}
