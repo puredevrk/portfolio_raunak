@@ -74,6 +74,7 @@
     { "title": "ERP and security", "items": [
     { "name": "Oracle Cloud Infrastructure 2025 Certified Security Professional", "issuer": "Oracle", "issued": "Apr 2026", "expires": "", "image": "extras/img/certs/ora-sec-prof.jpg" },
     { "name": "Oracle Fusion AI Agent Studio", "issuer": "Oracle", "issued": "Dec 2025", "expires": "", "image": "extras/img/certs/fusion-agent-studio.jpg" },
+    { "name": "Oracle Cloud Infrastructure Certified Architect Associate", "issuer": "Oracle", "issued": "Dec 2026", "expires": "", "image": "extras/img/certs/oci-architect-associate.jpg" },
     { "name": "Onapsis Platform Admin", "issuer": "Onapsis", "issued": "Dec 2025", "expires": "", "image": "extras/img/certs/onapsis.jpg" },
     { "name": "Analyst Application Security", "issuer": "Nasscom", "issued": "Jul 2025", "expires": "", "image": "extras/img/certs/nasscom-appsec.jpg" },
     { "name": "Oracle Data Platform and AI Foundations", "issuer": "Oracle", "issued": "2025", "expires": "", "image": "extras/img/certs/oracle-data-ai.jpg" }
