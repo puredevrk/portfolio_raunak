@@ -146,6 +146,7 @@ kbd{font:.8rem var(--mono);border:1px solid var(--line);border-radius:4px;paddin
 @media(max-width:599px){.experience{grid-template-columns:1fr;gap:.8rem}}
 
 html.cv-mode{scroll-behavior:auto}
+#recruiter-summary{display:none}
 html.cv-mode body{font-size:15px;background-image:none}
 html.cv-mode #bar,
 html.cv-mode .side__head,
