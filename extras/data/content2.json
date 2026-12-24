@@ -2,7 +2,7 @@
   "profile": {
     "name": "Raunak Dey",
     "role": "Application Security Engineer",
-    "availability": "TBD"
+    "availability": ""
   },
   "experience": [
     {
@@ -20,6 +20,28 @@
     "SAP GRC",
     "OCI",
     "Google Cloud"
+  ],
+  "certifications": [
+    {
+      "name": "Oracle Cloud Infrastructure 2025 Certified Security Professional",
+      "issuer": "Oracle",
+      "issued": "Apr 2026"
+    },
+    {
+      "name": "Oracle Fusion AI Agent Studio",
+      "issuer": "Oracle",
+      "issued": "Dec 2025"
+    },
+    {
+      "name": "Onapsis Platform Admin",
+      "issuer": "Onapsis",
+      "issued": "Dec 2025"
+    },
+    {
+      "name": "Analyst Application Security",
+      "issuer": "Nasscom",
+      "issued": "Jul 2025"
+    }
   ],
   "projects": [
     {
@@ -42,12 +64,26 @@
     {
       "title": "Applause Award",
       "issuer": "Deloitte",
-      "date": "Aug 2026"
+      "date": "Dec 2026",
+      "summary": "Client Contribution"
+    },
+    {
+      "title": "Applause Award",
+      "issuer": "Deloitte",
+      "date": "Dec 2026",
+      "summary": "Client Contribution"
+    },
+    {
+      "title": "Applause Award",
+      "issuer": "Deloitte",
+      "date": "Aug 2026",
+      "summary": "Client Contribution"
     },
     {
       "title": "High Five Award",
       "issuer": "Deloitte",
-      "date": "Oct 2026"
+      "date": "Oct 2026",
+      "summary": "Client Contribution"
     }
   ],
   "links": {

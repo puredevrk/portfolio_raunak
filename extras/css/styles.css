@@ -32,8 +32,8 @@ button:hover,button:focus-visible,a:focus-visible{border-color:var(--ac);color:v
 #socials{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font:.8rem var(--mono);color:var(--mut)}
 #socials a:hover{color:var(--ac)}
 .tools{display:flex;gap:.5rem}
-#pal{font:.75rem var(--mono)}
-@media(min-width:900px){#simple-mode{font-size:.75rem;white-space:nowrap}}
+.tools #pal,.tools #simple-mode{display:inline-flex;align-items:center;justify-content:center;width:6.5rem;font-size:.75rem;white-space:nowrap}
+#pal{font-family:var(--mono)}
 @media(max-width:899px){.side.open #top-nav,.side.open .side__foot{display:flex;flex-direction:column;padding-top:1rem}}
 @media(min-width:900px){
  .side{inset:0 0 auto 0;height:58px;padding:.6rem 1.5rem;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.25rem;border:0;border-bottom:1px solid var(--line)}
@@ -175,6 +175,10 @@ html.cv-mode #recruiter-summary{display:block;width:min(960px,100%);min-height:c
 .cv-entry__summary{margin-top:.2rem}
 .cv-skills{display:flex;flex-wrap:wrap;gap:.4rem}
 .cv-skills span{padding:.2rem .55rem;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.78rem}
+.cv-certifications{display:grid;gap:.45rem}
+.cv-certifications article{padding:.45rem .6rem;border-left:2px solid var(--ac);background:var(--card)}
+.cv-certifications h3{font-size:.84rem}
+.cv-certifications p{color:var(--mut);font-size:.8rem;line-height:1.45}
 .cv-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
 .cv-project{display:block;padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .cv-project h3,.cv-recognition h3{font-size:.87rem}

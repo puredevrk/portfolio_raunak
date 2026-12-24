@@ -1,10 +1,10 @@
 {
   "name": "Raunak Dey",
-  "logo": "raunak.dev",
+  "logo": "raunak.dey.dev",
   "email": "raunak.dey.dev@gmail.com",
   "formKey": "6c99e3c3-7ccd-4385-a067-9158f8c2a572",
   "resume": "extras/data/Raunak_dey_Resume.pdf",
-  "roles": ["an Application Security Engineer", "an Oracle Fusion Security specialist", "an OCI Security Professional","an AI Enthusiast", "a Solution Developer", "aProblem solver"],
+  "roles": ["an Application Security Engineer", "an Oracle Fusion Security specialist", "an OCI Security Professional","an AI Enthusiast", "a Solution Developer", "a Problem solver"],
   "tagline": "I secure enterprise cloud applications: access, roles and compliance. I also build backend and AI projects, and I enjoy solving problems with code.",
   "whoami": [
     ["role:", "Application Security Engineer"],
