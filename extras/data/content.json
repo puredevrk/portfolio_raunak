@@ -4,7 +4,7 @@
   "email": "raunak.dey.dev@gmail.com",
   "formKey": "6c99e3c3-7ccd-4385-a067-9158f8c2a572",
   "resume": "extras/data/Raunak_dey_Resume.pdf",
-  "roles": ["Application Security Engineer", "Oracle Fusion Security specialist", "OCI Security Professional","AI Enthusiast", "Solution Developer", "Problem solver"],
+  "roles": ["an Application Security Engineer", "an Oracle Fusion Security specialist", "an OCI Security Professional","an AI Enthusiast", "a Solution Developer", "aProblem solver"],
   "tagline": "I secure enterprise cloud applications: access, roles and compliance. I also build backend and AI projects, and I enjoy solving problems with code.",
   "whoami": [
     ["role:", "Application Security Engineer"],
@@ -59,6 +59,8 @@
   ],
   "awards": [
   { "group": "Client & Firm Impact", "items": [
+    { "title": "Applause Award", "issuer": "Deloitte", "date": "Dec 2026", "desc": "Client Contribution", "image": "extras/img/awards/award-4.jpg" },
+    { "title": "Applause Award", "issuer": "Deloitte", "date": "Dec 2026", "desc": "Client Contribution", "image": "extras/img/awards/award-3.jpg" },
     { "title": "Applause Award", "issuer": "Deloitte", "date": "Aug 2026", "desc": "Client Contribution", "image": "extras/img/awards/award-1.jpg" },
     { "title": "High Five Award", "issuer": "Deloitte", "date": "Oct 2026", "desc": "Client Contribution", "image": "extras/img/awards/award-2.jpg" }
   ]}
