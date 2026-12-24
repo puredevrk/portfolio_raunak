@@ -122,14 +122,20 @@ function renderCv(d){
           <div class="cv-skills">${(d.skills||[]).map(skill=>`<span>${esc(skill)}</span>`).join('')}</div>
         </section>
         <section class="cv-block">
-          <h2>Selected projects</h2>
+          <h2>Certifications</h2>
+          <div class="cv-certifications">${(d.certifications||[]).map(c=>`<article>
+            <h3>${esc(c.name)}</h3><p>${esc([c.issuer,c.issued].filter(Boolean).join(' · '))}</p>
+          </article>`).join('')}</div>
+        </section>
+        <section class="cv-block">
+          <h2>Projects</h2>
           <div class="cv-projects">${(d.projects||[]).map(p=>`${p.url?`<a class="cv-project" href="${esc(p.url)}" target="_blank" rel="noopener">`:'<article class="cv-project">'}
             <h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><small>${esc(p.stack)}</small>
           ${p.url?'</a>':'</article>'}`).join('')}</div>
         </section>
         <section class="cv-block">
           <h2>Recognition</h2>
-          <div class="cv-recognition">${(d.recognition||[]).map(a=>`<article><h3>${esc(a.title)}</h3><p>${esc([a.issuer,a.date].filter(Boolean).join(' · '))}</p></article>`).join('')}</div>
+          <div class="cv-recognition">${(d.recognition||[]).map(a=>`<article><h3>${esc(a.title)}</h3><p>${esc([a.issuer,a.date].filter(Boolean).join(' · '))}</p>${a.summary?`<p>${esc(a.summary)}</p>`:''}</article>`).join('')}</div>
         </section>
       </div>
       <nav class="cv-page__links" aria-label="Contact links">
@@ -148,6 +154,7 @@ function init(d,cvData){
   const simpleButton=$('#simple-mode'),cursor=$('.cur');
   renderCv(cvData);
   const setCvMode=(enabled,updateUrl)=>{
+    $('#side').classList.remove('open','menu-open');
     root.classList.toggle('cv-mode',enabled);
     $('#recruiter-summary').hidden=!enabled;
     document.title=enabled?cvData.profile.name+' | CV':d.name+' | Portfolio';
