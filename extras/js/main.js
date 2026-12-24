@@ -54,7 +54,7 @@ function scramble(el){
 }
 
 /* COMMAND PALETTE (Ctrl/Cmd + K) */
-const modeAction={t:'Open CV Mode',f:()=>$('#simple-mode').click(),cv:true};
+const modeAction={t:'Open Full Portfolio',f:()=>$('#simple-mode').click(),cv:true};
 const themeAction={t:'Change theme',f:()=>$('#theme').click(),cv:true};
 const acts=[modeAction,themeAction,...$$('#nav a').map(a=>({t:'Go to '+a.textContent,f:()=>{location.hash=a.hash}}))];
 const po=$('#pal-o'),pi=$('#pal-i'),pl=$('#pal-l');let sel=0,list=[];
@@ -160,19 +160,20 @@ function init(d,cvData){
     document.title=enabled?cvData.profile.name+' | CV':d.name+' | Portfolio';
     simpleButton.textContent=enabled?'Full Portfolio':'CV Mode';
     simpleButton.setAttribute('aria-pressed',String(enabled));
-    modeAction.t=enabled?'Return to Full Portfolio':'Open CV Mode';
+    modeAction.t=enabled?'Open Full Portfolio':'Open CV Mode';
     if(enabled){stopTyping();$('#typed').textContent=d.roles[0];cursor.hidden=true}
     else{cursor.hidden=false;stopTyping=type($('#typed'),d.roles)}
     if(updateUrl){
       const url=new URL(location.href);
-      if(enabled)url.searchParams.set('view','cv');
-      else url.searchParams.delete('view');
+      if(enabled)url.searchParams.delete('view');
+      else url.searchParams.set('view','fp');
       if(url.href!==location.href)history.pushState({},'',url);
     }
   };
   simpleButton.onclick=()=>setCvMode(!root.classList.contains('cv-mode'),true);
-  addEventListener('popstate',()=>setCvMode(new URLSearchParams(location.search).get('view')==='cv',false));
-  if(new URLSearchParams(location.search).get('view')==='cv')setCvMode(true,false);
+  const viewFromUrl=()=>new URLSearchParams(location.search).get('view')!=='fp';
+  addEventListener('popstate',()=>setCvMode(viewFromUrl(),false));
+  setCvMode(viewFromUrl(),false);
   $('#whoami').innerHTML=d.whoami.map(([k,v])=>`<div><b>${esc(k)}</b> ${esc(v)}</div>`).join('');
   $('#about-text').innerHTML=d.about.map(p=>`<p>${esc(p)}</p>`).join('');
   $('#experience-list').innerHTML=(d.experience||[]).map(e=>`<article class="experience">

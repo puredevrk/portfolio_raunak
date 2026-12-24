@@ -14,7 +14,7 @@ A static site with no build step. Portfolio and recruiter CV content are maintai
 - Project filter by tag
 - Certifications grouped into expandable cards, each with issuer, dates and an image
 - Awards and appreciation section with tabs for each group
-- Compact recruiter CV view at `/?view=cv` with independently editable content
+- Compact recruiter CV view as the default, with the full portfolio at `/?view=fp`
 - Resume button (opens in a new tab) with a download icon
 - Contact form using Web3Forms with hCaptcha and a honeypot field, submitted without leaving the page
 - Respects `prefers-reduced-motion`
@@ -46,7 +46,7 @@ Fonts: Inter and JetBrains Mono (Google Fonts). Hosted on Vercel.
         └── awards/           <- award images
 ```
 
-Edit `content.json` for the full portfolio and `content2.json` for the compact CV view. The CV view is available at `/?view=cv` and from the header's CV Mode button.
+Edit `content.json` for the full portfolio and `content2.json` for the compact CV view. The compact CV is the default view; use `/?view=fp` for the full portfolio or switch with the header button.
 
 ## Run locally
 
