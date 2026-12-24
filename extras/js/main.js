@@ -158,7 +158,6 @@ function init(d,cvData){
     root.classList.toggle('cv-mode',enabled);
     $('#recruiter-summary').hidden=!enabled;
     document.title=enabled?cvData.profile.name+' | CV':d.name+' | Portfolio';
-    simpleButton.textContent=enabled?'Full Portfolio':'CV Mode';
     simpleButton.setAttribute('aria-pressed',String(enabled));
     modeAction.t=enabled?'Open Full Portfolio':'Open CV Mode';
     if(enabled){stopTyping();$('#typed').textContent=d.roles[0];cursor.hidden=true}

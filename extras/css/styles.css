@@ -33,6 +33,9 @@ button:hover,button:focus-visible,a:focus-visible{border-color:var(--ac);color:v
 #socials a:hover{color:var(--ac)}
 .tools{display:flex;gap:.5rem}
 .tools #pal,.tools #simple-mode{display:inline-flex;align-items:center;justify-content:center;width:6.5rem;font-size:.75rem;white-space:nowrap}
+#simple-mode .cv-label{display:none}
+html.cv-mode #simple-mode .portfolio-label{display:none}
+html.cv-mode #simple-mode .cv-label{display:inline}
 #pal{font-family:var(--mono)}
 @media(max-width:899px){.side.open #top-nav,.side.open .side__foot{display:flex;flex-direction:column;padding-top:1rem}}
 @media(min-width:900px){
