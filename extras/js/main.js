@@ -25,9 +25,9 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{
   $('#side').classList.toggle('home-view',e.target.id==='home');
 }),{rootMargin:'-40% 0px -55% 0px'});
 $$('section[id]').forEach(s=>so.observe(s));
-$('#nav-trigger').addEventListener('pointerenter',()=>$('#side').classList.add('menu-open'));
+$('#nav-trigger').addEventListener('pointerenter',()=>{if(!root.classList.contains('cv-mode'))$('#side').classList.add('menu-open')});
 $('#side').addEventListener('pointerleave',()=>$('#side').classList.remove('menu-open'));
-$('#nav-trigger').addEventListener('focus',()=>$('#side').classList.add('menu-open'));
+$('#nav-trigger').addEventListener('focus',()=>{if(!root.classList.contains('cv-mode'))$('#side').classList.add('menu-open')});
 $$('#nav a, #top-nav a').forEach(a=>a.addEventListener('click',()=>$('#side').classList.remove('open','menu-open')));
 
 /* TYPING EFFECT */

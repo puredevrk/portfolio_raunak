@@ -152,11 +152,15 @@ html.cv-mode{scroll-behavior:auto}
 #recruiter-summary{display:none}
 html.cv-mode body{font-size:15px;background-image:none}
 html.cv-mode #bar,
-html.cv-mode .side__head,
 html.cv-mode #top-nav,
 html.cv-mode footer,
 html.cv-mode main>section:not(#recruiter-summary){display:none}
-html.cv-mode .side{display:flex;justify-content:flex-end;height:auto;min-height:58px;padding:.5rem 1rem}
+html.cv-mode .side{display:flex;justify-content:space-between;height:auto;min-height:58px;padding:.5rem 1rem}
+html.cv-mode .side__head{display:flex}
+html.cv-mode #nav-trigger{display:none}
+html.cv-mode #burger,
+html.cv-mode #nav{display:none}
+html.cv-mode .side.menu-open #nav{display:none!important}
 html.cv-mode .side__foot{display:flex;position:static;padding:0}
 html.cv-mode .tools{align-items:center}
 html.cv-mode main{min-height:100svh;padding-top:58px}
@@ -194,6 +198,13 @@ html.cv-mode #recruiter-summary{display:block;width:min(960px,100%);min-height:c
 .cv-page__links a:hover,.cv-project:hover{color:var(--ac);border-color:var(--ac)}
 @media(max-width:899px){
  html.cv-mode .side{min-height:50px;padding:.4rem .6rem}
+ html.cv-mode .side__head{width:100%;justify-content:space-between}
+ html.cv-mode #burger{display:block}
+ html.cv-mode .side.open #top-nav{display:none!important}
+ html.cv-mode .side__foot{display:none}
+ html.cv-mode .side.open{flex-direction:column;align-items:stretch}
+ html.cv-mode .side.open .side__foot{display:flex;flex-direction:column;align-items:stretch;padding-top:.75rem}
+ html.cv-mode .side.open .tools{flex-direction:row;align-items:center}
  html.cv-mode main{padding-top:50px}
  html.cv-mode #recruiter-summary{min-height:calc(100svh - 50px);padding:1.25rem 1rem 2rem}
  .cv-page__sections{grid-template-columns:1fr;gap:1rem}
