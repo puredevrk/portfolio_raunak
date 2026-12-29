@@ -122,7 +122,7 @@ kbd{font:.8rem var(--mono);border:1px solid var(--line);border-radius:4px;paddin
 
 /* reveal */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.play-buddy__message:not(:empty){opacity:1;transform:none}}
 #res-dl{padding:.65rem .9rem}
 
 .cert[open]{grid-column:1/-1}
@@ -139,7 +139,41 @@ kbd{font:.8rem var(--mono);border:1px solid var(--line);border-radius:4px;paddin
 #awards .card img{object-fit:contain;background:var(--card)}
 .namerow{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
 #photo{width:clamp(96px,16vw,160px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid var(--ac);flex:none}
-@media(max-width:599px){.namerow{gap:1rem}h1{font-size:clamp(1.75rem,8vw,2.5rem)}#photo{width:clamp(68px,22vw,104px)}}
+.play-buddy-host{display:none;position:fixed;right:1.25rem;bottom:1.25rem;z-index:40;width:76px;height:88px;transition:right .45s ease,left .45s ease}
+.play-buddy-host.is-left{right:auto;left:1.25rem}
+.play-buddy{position:relative;width:76px;height:88px;padding:0;border:0;border-radius:50%;background:none;isolation:isolate;touch-action:none;cursor:grab}
+.play-buddy.is-dragging{cursor:grabbing}
+.play-buddy__close{position:absolute;right:-.25rem;top:-.35rem;z-index:2;width:1.55rem;height:1.55rem;padding:0;border-radius:50%;background:var(--card);color:var(--mut);font:700 1rem/1 var(--mono);box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:scale(.75);transition:opacity .2s,transform .2s}
+.play-buddy-host:hover .play-buddy__close,.play-buddy-host:focus-within .play-buddy__close,.play-buddy-host.is-close-visible .play-buddy__close{opacity:1;pointer-events:auto;transform:none}
+.play-buddy__close:hover,.play-buddy__close:focus-visible{color:var(--ac);border-color:var(--ac)}
+.play-buddy:hover,.play-buddy:focus-visible{border:0;color:inherit}
+.play-buddy__body{position:absolute;left:12px;top:20px;width:52px;height:52px;border:2px solid color-mix(in srgb,var(--ac) 65%,var(--fg));border-radius:48% 52% 45% 55%;background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 82%,white),var(--ac));box-shadow:0 7px 18px color-mix(in srgb,var(--ac) 28%,transparent);animation:buddy-float 2.8s ease-in-out infinite}
+.play-buddy__body::before,.play-buddy__body::after{content:'';position:absolute;top:28px;width:8px;height:12px;border:2px solid color-mix(in srgb,var(--ac) 65%,var(--fg));border-radius:50%;background:var(--card)}
+.play-buddy__body::before{left:-6px;transform:rotate(24deg)}.play-buddy__body::after{right:-6px;transform:rotate(-24deg)}
+.play-buddy__antenna{position:absolute;left:50%;top:-14px;width:2px;height:15px;background:var(--fg);transform:translateX(-50%)}
+.play-buddy__antenna::after{content:'';position:absolute;left:50%;top:-5px;width:9px;height:9px;border:2px solid var(--fg);border-radius:50%;background:var(--card);transform:translateX(-50%)}
+.play-buddy__eye{position:absolute;top:19px;width:7px;height:9px;border-radius:50%;background:var(--fg);transition:.2s}
+.play-buddy__eye--left{left:13px}.play-buddy__eye--right{right:13px}
+.play-buddy__mouth{position:absolute;left:50%;top:33px;width:12px;height:7px;border-bottom:2px solid var(--fg);border-radius:0 0 12px 12px;transform:translateX(-50%)}
+.play-buddy__spark{position:absolute;right:-5px;top:-10px;color:var(--ac);font-size:1.1rem;animation:spark-twinkle 1.8s ease-in-out infinite}
+.play-buddy__shadow{position:absolute;left:21px;bottom:8px;width:34px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--fg) 18%,transparent);filter:blur(2px);animation:buddy-shadow 2.8s ease-in-out infinite}
+.play-buddy__comment{position:absolute;right:calc(100% + .65rem);top:18px;width:max-content;max-width:170px;padding:.45rem .65rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:.78rem/1.35 var(--mono);box-shadow:0 8px 24px rgba(0,0,0,.12);text-align:left;transition:left .45s ease,right .45s ease}
+.play-buddy-host.is-left .play-buddy__comment{right:auto;left:calc(100% + .65rem)}
+.play-buddy__message{position:absolute;right:2px;top:-2px;min-width:max-content;padding:.15rem .45rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ac);font:.72rem var(--mono);opacity:0;transform:translateY(5px);pointer-events:none}
+.play-buddy.is-playing .play-buddy__body{animation:buddy-jump .55s cubic-bezier(.2,.8,.3,1)}
+.play-buddy.is-playing .play-buddy__shadow{animation:buddy-shadow-pop .55s ease-out}
+.play-buddy.is-playing .play-buddy__message{animation:buddy-message 1s ease-out}
+.play-buddy.is-winking .play-buddy__eye--right{height:2px;border-radius:2px;transform:translateY(4px)}
+.play-buddy.is-surprised .play-buddy__mouth{width:9px;height:9px;border:2px solid var(--fg);border-radius:50%;background:var(--card)}
+@keyframes buddy-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes buddy-shadow{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.72);opacity:.35}}
+@keyframes buddy-jump{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-20px) rotate(8deg)}70%{transform:translateY(-5px) rotate(-5deg)}}
+@keyframes buddy-shadow-pop{0%,100%{transform:scaleX(1);opacity:.55}45%{transform:scaleX(.5);opacity:.25}}
+@keyframes buddy-message{0%{opacity:0;transform:translateY(5px)}18%,65%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes spark-twinkle{0%,100%{transform:scale(.8) rotate(0);opacity:.45}50%{transform:scale(1.15) rotate(18deg);opacity:1}}
+@media(min-width:1024px){.play-buddy-host{display:block}}
+@media(max-width:599px){.namerow{gap:1rem}h1{font-size:clamp(1.75rem,8vw,2.5rem)}#photo{width:clamp(68px,22vw,104px)}.play-buddy__comment{max-width:140px;font-size:.72rem}}
+html.cv-mode .play-buddy-host{display:none}
 
 .experience{display:grid;grid-template-columns:minmax(180px,.34fr) 1fr;gap:2rem;padding:1.5rem 0;border-top:1px solid var(--line)}
 .experience:first-child{border-top:0;padding-top:.25rem}

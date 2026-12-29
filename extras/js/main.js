@@ -23,6 +23,7 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{
   const links=$$('#nav a, #top-nav a');
   links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));
   $('#side').classList.toggle('home-view',e.target.id==='home');
+  updateBuddyForSection(e.target.id);
 }),{rootMargin:'-40% 0px -55% 0px'});
 $$('section[id]').forEach(s=>so.observe(s));
 $('#nav-trigger').addEventListener('pointerenter',()=>{if(!root.classList.contains('cv-mode'))$('#side').classList.add('menu-open')});
@@ -42,6 +43,101 @@ function type(el,words){
     i+=del?-1:1;timer=setTimeout(tick,del?28:55);
   })();
   return ()=>clearTimeout(timer);
+}
+
+/* PLAYFUL HERO BUDDY */
+const buddy=$('#play-buddy');
+const buddyHost=$('#play-buddy-host');
+const buddyClose=$('#play-buddy-close');
+const buddySectionComments={
+  home:['Hi! Wanna play?','Ready for a tiny adventure?'],
+  about:['A little about the human behind the code.','Plot twist: there’s a person here!'],
+  experience:['Work mode: activated!','Collecting experience, one quest at a time.'],
+  skills:['Which skill is your favorite?','Power-ups unlocked!'],
+  work:['Ooh — shiny projects incoming!','Pick a project. I’ll cheer from here.'],
+  recognition:['Look! A trophy collection!','Achievements: officially impressive.'],
+  certs:['Certified skills — with a tiny spark!','Badges collected. Skills leveled up.'],
+  contact:['Say hi! I’m listening.','Got a message? Send it my way!']
+};
+const buddySections=Object.keys(buddySectionComments);
+let buddyCurrentSection='home',buddyCommentIndex=0;
+function updateBuddyForSection(id){
+  if(!buddy||!buddySectionComments[id])return;
+  buddyCurrentSection=id;
+  buddyCommentIndex=0;
+  const position=buddySections.indexOf(id);
+  if(!buddyHost.classList.contains('is-dragged'))buddyHost.classList.toggle('is-left',position%2===1);
+  $('.play-buddy__comment',buddy).textContent=buddySectionComments[id][0];
+}
+function clampBuddyToFreeSpace(x,y){
+  const hostWidth=buddyHost.offsetWidth,hostHeight=buddyHost.offsetHeight;
+  const edgeGap=0,topGap=78,bottomGap=24;
+  const edgeX=x<innerWidth/2?edgeGap:innerWidth-hostWidth-edgeGap;
+  const maxY=Math.max(0,innerHeight-hostHeight-bottomGap);
+  const clampedY=maxY<topGap?maxY/2:Math.max(topGap,Math.min(y,maxY));
+  return{x:edgeX,y:clampedY};
+}
+if(buddy){
+  const buddyMessages=['Boop!','Wheee!','Hi there!','Again?','You found me!'];
+  let buddyCount=0;
+  let buddySuppressClick=false;
+  buddy.addEventListener('click',()=>{
+    if(buddySuppressClick){buddySuppressClick=false;return}
+    buddyHost.classList.add('is-close-visible');
+    buddyCount++;
+    buddy.classList.remove('is-playing','is-winking','is-surprised');
+    void buddy.offsetWidth;
+    buddy.classList.add('is-playing');
+    buddy.classList.toggle('is-winking',buddyCount%3===0);
+    buddy.classList.toggle('is-surprised',buddyCount%4===0);
+    $('.play-buddy__message',buddy).textContent=buddyMessages[(buddyCount-1)%buddyMessages.length];
+    const comments=buddySectionComments[buddyCurrentSection];
+    buddyCommentIndex=(buddyCommentIndex+1)%comments.length;
+    $('.play-buddy__comment',buddy).textContent=comments[buddyCommentIndex];
+  });
+  buddy.addEventListener('animationend',e=>{
+    if(e.animationName==='buddy-jump')buddy.classList.remove('is-playing');
+  });
+  let buddyDrag=null;
+  buddy.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    const rect=buddyHost.getBoundingClientRect();
+    buddyDrag={
+      id:e.pointerId,
+      x:e.clientX-rect.left,
+      y:e.clientY-rect.top,
+      startX:e.clientX,
+      startY:e.clientY,
+      moved:false
+    };
+    buddy.classList.add('is-dragging');
+    buddy.setPointerCapture(e.pointerId);
+  });
+  buddy.addEventListener('pointermove',e=>{
+    if(!buddyDrag||e.pointerId!==buddyDrag.id)return;
+    const x=e.clientX-buddyDrag.x,y=e.clientY-buddyDrag.y;
+    if(Math.abs(e.clientX-buddyDrag.startX)>4||Math.abs(e.clientY-buddyDrag.startY)>4)buddyDrag.moved=true;
+    const maxX=innerWidth-buddyHost.offsetWidth,maxY=innerHeight-buddyHost.offsetHeight;
+    const viewportX=Math.max(0,Math.min(x,maxX)),viewportY=Math.max(0,Math.min(y,maxY));
+    const freeSpace=clampBuddyToFreeSpace(viewportX,viewportY);
+    const clampedX=freeSpace.x,clampedY=freeSpace.y;
+    buddyHost.style.left=clampedX+'px';
+    buddyHost.style.top=clampedY+'px';
+    buddyHost.style.right='auto';
+    buddyHost.style.bottom='auto';
+    buddyHost.classList.add('is-dragged','is-left');
+    buddyHost.classList.toggle('is-left',clampedX<innerWidth/2);
+  });
+  const finishBuddyDrag=e=>{
+    if(!buddyDrag||e.pointerId!==buddyDrag.id)return;
+    buddySuppressClick=buddyDrag.moved&&e.type==='pointerup';
+    buddyDrag=null;
+    buddy.classList.remove('is-dragging');
+  };
+  buddy.addEventListener('pointerup',finishBuddyDrag);
+  buddy.addEventListener('pointercancel',finishBuddyDrag);
+  buddyClose.addEventListener('click',()=>{buddyHost.hidden=true});
+  updateBuddyForSection('home');
 }
 
 /* TEXT SCRAMBLE for section titles */

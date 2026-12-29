@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="extras/img/raunak-mark.svg">
-<link rel="stylesheet" href="extras/css/styles.css?v=13">
+<link rel="stylesheet" href="extras/css/styles.css?v=17">
 <script>try{if(new URLSearchParams(location.search).get('view')!=='fp')document.documentElement.classList.add('cv-mode')}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -118,11 +118,27 @@
   <div id="footer-socials"></div>
 </footer>
 
+<div class="play-buddy-host" id="play-buddy-host">
+  <button class="play-buddy" id="play-buddy" type="button" aria-label="Play with the little star buddy">
+    <span class="play-buddy__body" aria-hidden="true">
+      <span class="play-buddy__antenna"></span>
+      <span class="play-buddy__eye play-buddy__eye--left"></span>
+      <span class="play-buddy__eye play-buddy__eye--right"></span>
+      <span class="play-buddy__mouth"></span>
+      <span class="play-buddy__spark">✦</span>
+    </span>
+    <span class="play-buddy__shadow" aria-hidden="true"></span>
+    <span class="play-buddy__comment" aria-live="polite">Hi! Wanna play?</span>
+    <span class="play-buddy__message" aria-hidden="true"></span>
+  </button>
+  <button class="play-buddy__close" id="play-buddy-close" type="button" aria-label="Close the star buddy" title="Close">×</button>
+</div>
+
 <div id="pal-o"><div class="pal">
   <input id="pal-i" placeholder="Type a command..." autocomplete="off"><ul id="pal-l"></ul>
 </div></div>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>
-<script src="extras/js/main.js?v=10"></script>
+<script src="extras/js/main.js?v=16"></script>
 </body>
 </html>
